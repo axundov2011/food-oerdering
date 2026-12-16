@@ -1,15 +1,15 @@
 import MenuWrappers from "@/components/products/meniwrapper";
 import { getMenuProps } from "@/util/pageData";
-import React from "react";
 
-const Menu = ({ categoryList, productList }) => {
+// Read the menu on every request, so that new products show up at once.
+export const dynamic = "force-dynamic";
+
+export default async function MenuPage() {
+  const { categoryList, productList } = await getMenuProps();
+
   return (
     <div className="pt-10">
       <MenuWrappers categoryList={categoryList} productList={productList} />
     </div>
   );
-};
-
-export default Menu;
-
-export const getServerSideProps = async () => ({ props: await getMenuProps() });
+}

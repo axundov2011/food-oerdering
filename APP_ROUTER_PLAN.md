@@ -27,7 +27,7 @@ Bu fayl Claude Code üçündür. Mərhələləri ardıcıl icra et.
 - [x] 1. Komponentləri hazırlamaq
 - [x] 2. `app/layout.jsx` və `Providers` + `/about`
 - [x] 3. `/reservation`
-- [ ] 4. `/menu` və `/`
+- [x] 4. `/menu` və `/`
 - [ ] 5. `/product/[id]`
 - [ ] 6. Server auth köməkçisi + `/order/[id]`
 - [ ] 7. `/cart`
