@@ -7,23 +7,18 @@ import Link from "next/link";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { useRouter } from "next/router";
+import { getErrorMessage } from "@/util/getErrorMessage";
 
 const Register = () => {
   const {push} = useRouter();
-  const onSubmit = async (values, actions) => {
+  const onSubmit = async (values) => {
    try {
-    const res  = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/users/register`,values);
-    
-    console.log(res);
-    if(res.status === 200){
-      toast.success("User created successfully");
-      push("/auth/login/login");
-    }
+    await axios.post("/api/users/register",values);
+    toast.success("User created successfully");
+    push("/auth/login/login");
    } catch (error) {
-    toast.error(error.response.data.message);
-    console.log(error)
+    toast.error(getErrorMessage(error));
    }
-    actions.resetForm();
   };
   
 
@@ -63,7 +58,7 @@ const Register = () => {
         id: 3,
         name: "password",
         type: "password",
-        placeholder: "Your Passowrd",
+        placeholder: "Your Password",
         value: values.password,
         errorMessage: errors.password,
         touched: touched.password,
@@ -72,7 +67,7 @@ const Register = () => {
         id: 4,
         name: "confirmPassword",
         type: "password",
-        placeholder: "Your Passowrd Again",
+        placeholder: "Your Password Again",
         value: values.confirmPassword,
         errorMessage: errors.confirmPassword,
         touched: touched.confirmPassword,
@@ -85,7 +80,7 @@ const Register = () => {
   return (
     <div className={styles.container}>
       <form className={styles.form} onSubmit={handleSubmit}>
-        <Title addClass={styles.title}>Register</Title>
+        <Title className={styles.title}>Register</Title>
         <div className={styles.inputGroup}>
           {inputs.map((input) => (
             <Input
@@ -98,7 +93,7 @@ const Register = () => {
           <div className={styles.buttonGroup}>
             <button className={styles.btnPrimary} type="submit">Register</button>
             <Link href="/auth/login/login" className={styles.link}>
-              <span>Dont have an account?</span>
+              <span>Already have an account? Login</span>
             </Link>
           </div>
         </div>

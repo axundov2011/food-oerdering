@@ -46,6 +46,7 @@ $white-color: #ffffff;
     }
 
     .menu-grid {
+        width: 100%;
         margin-top: 32px; // Tailwind: mt-8
         display: grid;
         gap: 16px; // Tailwind: gap-4

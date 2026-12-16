@@ -1,48 +1,34 @@
-import Image from "next/image";
+import { FaUserCircle } from "react-icons/fa";
 import styles from "./index.module.scss";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Account from "@/components/profile/account";
 import Password from "@/components/profile/password";
 import Order from "../../components/profile/order/index";
 import { useRouter } from "next/router";
-import { getSession, signOut, useSession } from "next-auth/react";
-import axios from "axios";
-import { notFound, redirect } from "next/navigation";
+import { signOut } from "next-auth/react";
+import User from "@/models/User";
+import dbConnect from "@/util/dbConnect";
+import { toJSON } from "@/util/apiHandler";
+import { getUserId } from "@/util/auth";
 
-const Profile = ({user}) => {
-    const {data: session} = useSession();
-    const [tabs, setTabs] = useState(0)
-    const {push} = useRouter()
+const Profile = ({ user: initialUser }) => {
+    const [user, setUser] = useState(initialUser);
+    const [tabs, setTabs] = useState(0);
+    const { push } = useRouter();
 
-    const handleSignOut = () => {
-      try {
-        if(confirm("Are you sure want to sign out?")){
-          signOut({redirect: false});
-          push("/auth/login/login");
-        }
-      } catch (error) {
-        console.log(error)
-      }
-    }
-
-    useEffect(() => {
-      if(!session){
-        push("/auth/login/login");
-      }
-    }, [session, push])
+    const handleSignOut = async () => {
+      if (!confirm("Are you sure want to sign out?")) return;
+      await signOut({ redirect: false });
+      push("/auth/login/login");
+    };
 
   return (
     <div className={styles.container}>
       <div className={styles.sidebar}>
         <div className={styles.profileHeader}>
-          <Image
-            src="/images/aykhan.jpg"
-            alt="John Doe"
-            width={100}
-            height={100}
-          />
-          <b>{user?.fullName}</b>
+          <FaUserCircle size={100} />
+          <b>{user.fullName}</b>
         </div>
         <ul className={styles.menu}>
           <li className={styles.menuItem} onClick={() => setTabs(0)}>
@@ -65,7 +51,7 @@ const Profile = ({user}) => {
       </div>
       <div className={styles.content}>
       {tabs === 0 && (
-         <Account user={user} />
+         <Account user={user} onUpdate={setUser} />
       )}
       {tabs === 1 && (
         <Password/>
@@ -78,29 +64,20 @@ const Profile = ({user}) => {
   );
 };
 
-export async function getServerSideProps({ req, params }) {
- 
-  const session = await getSession({req});
-  if(!session){
-    return {
-      redirect: {
-        destination: "/auth/login/login",
-        permanent: false,
-      }
-    }
+export const getServerSideProps = async ({ req, res, params }) => {
+  const userId = await getUserId(req, res);
+  if (!userId) {
+    return { redirect: { destination: "/auth/login/login", permanent: false } };
   }
-  const user = await axios.get(
-    `${process.env.NEXT_PUBLIC_API_URL}/users/${params.id}`
-  );
+  // Everybody sees only their own profile
+  if (params.id !== userId) {
+    return { redirect: { destination: `/profile/${userId}`, permanent: false } };
+  }
 
+  await dbConnect();
+  const user = await User.findById(userId);
+  if (!user) return { notFound: true };
+  return { props: { user: toJSON(user) } };
+};
 
-
- 
-   return {
-     props: {
-       session,
-       user: user ? user.data : null,
-     },
-   };
- }
 export default Profile;

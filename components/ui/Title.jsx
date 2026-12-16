@@ -1,6 +1,6 @@
 import React from 'react'
 
-const Title = ({children, className}) => {
+const Title = ({children, className = ""}) => {
   return (
     <div className={`${className} font-bold mb-4`}>{children}</div>
   )

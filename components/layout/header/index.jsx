@@ -58,15 +58,15 @@ const Header = () => {
             <span className={styles["cart-icon"]}>
               <FaShoppingCart />
               <span className={styles["cart-badge"]}>
-                {cart.products.length === 0 ? "0" : cart.products.length}
+                {cart.products.reduce((sum, item) => sum + item.quantity, 0)}
               </span>
             </span>
           </Link>
           <button onClick={() => setIsSearchModal(true)}>
             <FaSearch />
           </button>
-          <Link href="#" className={styles["order-button"]}>
-            <button className="btn-primary">Order Online</button>
+          <Link href="/menu" className={`btn-primary ${styles["order-button"]}`}>
+            Order Online
           </Link>
           <button
             className={styles["menu-button"]}

@@ -1,30 +1,17 @@
 import Category from "@/models/Category";
-import dbConnect from "@/util/dbConnect";
+import { apiHandler, HttpError } from "@/util/apiHandler";
+import { requireAdmin } from "@/util/auth";
 
-const handler = async (req, res) => {
-    await dbConnect();
-    const {
-      method,
-      query: { id },
-    } = req;
-  
-    if (method === "GET") {
-      try {
-        const category = await Category.findById(id);
-        res.status(200).json(category);
-      } catch (err) {
-        console.log(err);
-      }
-    }
-  
-    if (method === "DELETE") {
-      try {
-        const category = await Category.findByIdAndDelete(id);
-        res.status(200).json(category);
-      } catch (err) {
-        console.log(err);
-      }
-    }
-  };
-  
-  export default handler;
+export default apiHandler({
+  async GET(req, res) {
+    const category = await Category.findById(req.query.id);
+    if (!category) throw new HttpError(404, "Category not found.");
+    res.status(200).json(category);
+  },
+  async DELETE(req, res) {
+    requireAdmin(req);
+    const category = await Category.findByIdAndDelete(req.query.id);
+    if (!category) throw new HttpError(404, "Category not found.");
+    res.status(200).json(category);
+  },
+});

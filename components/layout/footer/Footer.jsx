@@ -1,60 +1,70 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 import Title from "../../ui/Title";
 import styles from "./footer.module.scss";
 
+// Shown until the admin saves the footer for the first time
+const DEFAULTS = {
+  location: "Location",
+  phoneNumber: "+01 1234567890",
+  email: "demo@gmail.com",
+  desc: "Necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with",
+  day: "Everyday",
+  time: "10.00 Am -10.00 Pm",
+  socialMedia: [],
+};
+
 const Footer = () => {
+  const [footer, setFooter] = useState(DEFAULTS);
+
+  useEffect(() => {
+    axios
+      .get("/api/footer")
+      .then((res) => res.data && setFooter(res.data))
+      .catch(() => {}); // the defaults stay on the page
+  }, []);
+
   return (
     <div className={styles.footer}>
       <div className={styles.container}>
         <div className={styles.section}>
-          <Title addClass={styles.title}>Contact Us</Title>
+          <Title className={styles.title}>Contact Us</Title>
           <div className={styles.info}>
             <div>
               <i className="fa fa-map-marker"></i>
-              <span>Location</span>
+              <span>{footer.location}</span>
             </div>
             <div>
               <i className="fa fa-phone"></i>
-              <span>Call +01 1234567890</span>
+              <span>Call {footer.phoneNumber}</span>
             </div>
             <div>
               <i className="fa fa-envelope"></i>
-              <span>demo@gmail.com</span>
+              <span>{footer.email}</span>
             </div>
           </div>
         </div>
         <div className={`${styles.section} ${styles.feane}`}>
-          <Title addClass={styles.title}>Feane</Title>
+          <Title className={styles.title}>Feane</Title>
           <p className={styles.text}>
-            Necessary, making this the first true generator on the Internet. It
-            uses a dictionary of over 200 Latin words, combined with
+            {footer.desc}
           </p>
           <div className={styles.socialLinks}>
-            <a href="F">
-              <i className="fab fa-facebook"></i>
-            </a>
-            <a href="">
-              <i className="fab fa-twitter"></i>
-            </a>
-            <a href="">
-              <i className="fab fa-linkedin"></i>
-            </a>
-            <a href="">
-              <i className="fab fa-instagram"></i>
-            </a>
-            <a href="">
-              <i className="fab fa-pinterest"></i>
-            </a>
+            {footer.socialMedia.map(({ icon, link }) => (
+              <a key={icon + link} href={link} target="_blank" rel="noopener noreferrer" aria-label={icon}>
+                <i className={`fab fa-${icon}`}></i>
+              </a>
+            ))}
           </div>
         </div>
         <div className={styles.section}>
-          <Title addClass={styles.title}>Opening Hours</Title>
+          <Title className={styles.title}>Opening Hours</Title>
           <div className={styles.info}>
             <div>
-              <span>Everyday</span>
+              <span>{footer.day}</span>
             </div>
             <div>
-              <span>10.00 Am -10.00 Pm</span>
+              <span>{footer.time}</span>
             </div>
           </div>
         </div>

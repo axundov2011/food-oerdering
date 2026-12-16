@@ -4,54 +4,38 @@ import Title from "@/components/ui/Title";
 import Input from "@/components/form/Input";
 import Link from "next/link";
 import { loginSchema } from "@/schema/login";
-import { getSession, signIn, useSession } from "next-auth/react";
-import { useEffect, useState } from "react";
+import { getSession, signIn } from "next-auth/react";
+import { useEffect } from "react";
 import { useRouter } from "next/router";
-import axios from "axios";
+import { toast } from "react-toastify";
+import { getUserId } from "@/util/auth";
+
+// Errors that NextAuth puts in the address after a failed GitHub/Google login
+const OAUTH_ERRORS = {
+  OAuthAccountNotLinked: "This email is already registered. Log in the way you did before.",
+  EmailRequired: "Your account has no email address that we can read.",
+};
 
 const Login = () => {
-  const {data: session} = useSession();
-  const {push} = useRouter();
-  const [currentUser, setCourrentUser] = useState(null);
-
-  const onSubmit = async (values, actions) => {
-    const {email, password} = values;
-   try {
-    const res = await signIn("credentials", {
-      redirect: false,
-      email,
-      password,
-    });
-    console.log(res, "res");
-    if(res.error){
-      console.log("Login error:", res.error);
-
-    } else {
-      console.log("Login successful:", res);
-    }
-    actions.resetForm();
-   } catch (error) {
-    console.log(error)
-   }
-
-  };
+  const { push, query } = useRouter();
 
   useEffect(() => {
-    const getUser = async () => {
-      try {
-        const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/users`);
-        setCourrentUser(
-          res.data?.find((user) => user.email === session?.user?.email)
-        );
-        session && push("/profile/" + currentUser?._id);
-      } catch (err) {
-        console.log(err);
-      }
-    };
-    getUser();
-  }, [session, push, currentUser]);
+    if (query.error) {
+      toast.error(OAUTH_ERRORS[query.error] ?? "Login failed. Please try again.", {
+        toastId: "login-error",
+      });
+    }
+  }, [query.error]);
 
-  
+  const onSubmit = async ({ email, password }) => {
+    const res = await signIn("credentials", { redirect: false, email, password });
+    if (!res?.ok || res.error) {
+      toast.error(res?.error || "Login failed. Please try again.");
+      return;
+    }
+    const session = await getSession();
+    push(query.from === "cart" ? "/cart" : `/profile/${session.user.id}`);
+  };
 
   const { values, errors, touched, handleSubmit, handleChange, handleBlur } =
     useFormik({
@@ -88,7 +72,7 @@ const Login = () => {
   return (
     <div className={styles.container}>
       <form className={styles.form} onSubmit={handleSubmit}>
-        <Title addClass={styles.title}>Login</Title>
+        <Title className={styles.title}>Login</Title>
         <div className={styles.inputGroup}>
           {inputs.map((input) => (
             <Input
@@ -103,7 +87,10 @@ const Login = () => {
           ))}
           <div className={styles.buttonGroup}>
             <button className={styles.btnPrimary} type="submit">Login</button>
-            <button className={`${styles.btnPrimary} ${styles.btnSecondary}`} type="button" onClick={() => signIn("github")}>
+            <button className={`${styles.btnPrimary} ${styles.btnSecondary}`} type="button" onClick={() =>
+              // This page forwards signed-in users to their own profile
+              signIn("github", { callbackUrl: query.from === "cart" ? "/cart" : "/auth/login/login" })
+            }>
               <i className="fa-brands fa-github"></i> GITHUB
             </button>
             <Link href="/auth/register/register" className={styles.link}>
@@ -117,27 +104,13 @@ const Login = () => {
 };
 
 
- export async function getServerSideProps({ req }) {
-   const session = await getSession({ req });
-
-   const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/users`);
-   const user = await res.data?.find((user) => user.email === session?.user.email);
- 
-   console.log(user, "user");
-   if (session && user) {
-     return {
-       redirect: {
-         destination: "/profile/" + user._id,
-         permanent: false,
-       },
-     };
-   }
- 
-   return {
-     props: {
-      
-     },
-   };
- }
+export const getServerSideProps = async ({ req, res, query }) => {
+  const userId = await getUserId(req, res);
+  if (userId) {
+    const destination = query.from === "cart" ? "/cart" : `/profile/${userId}`;
+    return { redirect: { destination, permanent: false } };
+  }
+  return { props: {} };
+};
 
 export default Login;

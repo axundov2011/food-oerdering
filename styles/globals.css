@@ -14,7 +14,7 @@ body{
 }
 
 .btn-primary{
-  @apply text-white px-[30px] py-[8px] rounded-3xl bg-primariy cursor-pointer hover:opacity-70 transition-all
+  @apply text-white px-[30px] py-[8px] rounded-3xl bg-primary cursor-pointer hover:opacity-70 transition-all
 }
 
 .slick-dots{
@@ -23,7 +23,7 @@ body{
 
 
 .slick-dots .slick-active div {
-  @apply bg-primariy;
+  @apply bg-primary;
 }
 
 .slick-dots div {

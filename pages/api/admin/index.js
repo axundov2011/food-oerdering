@@ -1,38 +1,34 @@
-const cookie = require("cookie");
- 
- const handler = (req, res) => {
-   const { method } = req;
- 
-   if (method === "POST") {
-     const { username, password } = req.body;
-     if (
-       username === process.env.ADMIN_USERNAME &&
-       password === process.env.ADMIN_PASSWORD
-     ) {
-       res.setHeader(
-         "Set-Cookie",
-         cookie.serialize("token", process.env.ADMIN_TOKEN, {
-           maxAge: 60 * 60,
-           sameSite: "strict",
-           path: "/",
-         })
-       );
-       res.status(200).json({ message: "Success" });
-     } else {
-       res.status(400).json({ message: "Wrong Credentials" });
-     }
-   }
+import { serialize } from "cookie";
+import { safeEqual } from "@/util/auth";
 
-   if(method === "PUT"){
+const cookieOptions = {
+  httpOnly: true, // not readable by JavaScript
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "strict",
+  path: "/",
+};
+
+// POST: log in, PUT: log out. Credentials live in .env, so no database here.
+export default function handler(req, res) {
+  if (req.method === "POST") {
+    const { username, password } = req.body ?? {};
+    const userOk = safeEqual(username, process.env.ADMIN_USERNAME);
+    const passOk = safeEqual(password, process.env.ADMIN_PASSWORD);
+    if (!userOk || !passOk || !process.env.ADMIN_TOKEN) {
+      return res.status(401).json({ message: "Wrong Credentials" });
+    }
     res.setHeader(
       "Set-Cookie",
-      cookie.serialize("token", process.env.ADMIN_TOKEN, {
-        maxAge: -1,
-        path: "/",
-      })
+      serialize("token", process.env.ADMIN_TOKEN, { ...cookieOptions, maxAge: 60 * 60 })
     );
-    res.status(200).json({message: "Success"})
-   }
- };
- 
- export default handler;
+    return res.status(200).json({ message: "Success" });
+  }
+
+  if (req.method === "PUT") {
+    res.setHeader("Set-Cookie", serialize("token", "", { ...cookieOptions, maxAge: 0 }));
+    return res.status(200).json({ message: "Success" });
+  }
+
+  res.setHeader("Allow", ["POST", "PUT"]);
+  return res.status(405).json({ message: "Method not allowed." });
+}

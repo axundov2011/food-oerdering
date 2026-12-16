@@ -1,27 +1,26 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import Title from '../../ui/Title'
 import Input from '../../form/Input'
 import styles from './index.module.scss'
 import { profileSchema } from '@/schema/profile'
 import { useFormik } from 'formik'
 import axios from 'axios'
-const Account = ({user}) => {
-  
-  console.log(user, 'user');
-  
+import { toast } from 'react-toastify'
+import { getErrorMessage } from '@/util/getErrorMessage'
+
+const Account = ({ user, onUpdate }) => {
     const onSubmit = async (values, actions) => {
         try {
-          console.log("Submitting values:", values);
-          const res = await axios.put(`${process.env.NEXT_PUBLIC_API_URL}/users/${user._id}`, values);
-          console.log(res.data, 'res')
+          const res = await axios.put(`/api/users/${user._id}`, values);
+          // Saved values become the new starting point of the form
+          actions.resetForm({ values });
+          onUpdate(res.data);
+          toast.success("Profile updated");
         } catch (err) {
-          console.log(err, 'err')
+          toast.error(getErrorMessage(err));
         }
-        actions.resetForm();
       };
 
- 
-      
     const { values, errors, touched, handleSubmit, handleChange, handleBlur } =
        useFormik({
       initialValues: {
@@ -48,7 +47,7 @@ const Account = ({user}) => {
         {
           id: 2,
           name: "phoneNumber",
-          type: "number",
+          type: "tel",
           placeholder: "Your Phone Number",
           value: values.phoneNumber,
           errorMessage: errors.phoneNumber,
@@ -95,7 +94,7 @@ const Account = ({user}) => {
   return (
     <div>
          <form className={styles.formContainer} onSubmit={handleSubmit}>
-  <Title addClass={styles.title}>Account Settings</Title>
+  <Title className={styles.title}>Account Settings</Title>
   <div className={styles.formGrid}>
     {inputs.map((input) => (
       <Input

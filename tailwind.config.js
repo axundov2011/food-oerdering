@@ -20,7 +20,7 @@ module.exports = {
         },
       },
       colors:{
-        primariy: "#ffbe33",
+        primary: "#ffbe33",
         secondary: "#222831",
         danger: "#ff0000",
         success: "#00ff00",

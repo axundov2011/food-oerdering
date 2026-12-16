@@ -1,20 +1,24 @@
-import * as  Yup from 'yup'
+import * as Yup from "yup";
+import { SOCIAL_ICONS } from "@/util/constants";
 
-export const  footerSchema = Yup.object({
-    location: Yup.string()
-    .required("Full name is required"),
-    phoneNumber: Yup.string()
-    .required("Phone Number is required.")
+export const footerSchema = Yup.object({
+  location: Yup.string().required("Location is required."),
+  email: Yup.string().required("Email is required.").email("Email is invalid."),
+  phoneNumber: Yup.string()
+    .required("Phone number is required.")
     .min(10, "Phone number must be at least 10 characters."),
-    email: Yup.string()
-    .required("Email is required.")
-    .email("Email is invalid."),
-    address: Yup.string()
-    .required("Address is required."),
-    description: Yup.string()
-    .required("description is required."),
-    day: Yup.string()
-    .required("Day is required."),
-    time: Yup.string()
-    .required("Time is required."),  
-})
+  desc: Yup.string().required("Description is required."),
+  day: Yup.string().required("Day is required."),
+  time: Yup.string().required("Time is required."),
+  socialMedia: Yup.array()
+    .of(
+      Yup.object({
+        icon: Yup.string().oneOf(SOCIAL_ICONS).required(),
+        // Only web links: blocks javascript: addresses
+        link: Yup.string()
+          .required()
+          .matches(/^https?:\/\/\S+$/, "Link must start with http:// or https://"),
+      })
+    )
+    .default([]),
+});

@@ -1,4 +1,3 @@
-"use client";
 import { useFormik } from "formik";
 import styles from "./index.module.scss";
 import Title from "@/components/ui/Title";
@@ -6,26 +5,23 @@ import Input from "@/components/form/Input";
 import Link from "next/link";
 import { adminSchema } from "@/schema/admin";
 import { toast } from "react-toastify";
-import { redirect, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import axios from "axios";
+import { isAdmin } from "@/util/auth";
 
 const Login = () => {
 
   const {push} = useRouter();
   const onSubmit = async (values, actions) => {
-    console.log(" Form submit edildi!", values); 
     try {
-      const res = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/admin`, values);
-      console.log(" Serverdən cavab alındı:", res.data);
+      const res = await axios.post("/api/admin", values);
       
       if (res.status === 200) {
-        console.log(res.data);
         actions.resetForm();
         toast.success("Admin  Login successful");
         push("/admin/profile");
       }
     } catch (error) {
-      console.error(" Login xətası:", error);
       toast.error(error?.response?.data?.message || "An unexpected error occurred.");
     }
   };
@@ -64,8 +60,8 @@ const Login = () => {
 
   return (
     <div className={styles.container}>
-      <form className={styles.form} onSubmit={handleSubmit} onClick={() => console.log("Buttona basıldı!")}>
-        <Title addClass={styles.title} className={styles.title}>Admin Login</Title>
+      <form className={styles.form} onSubmit={handleSubmit}>
+        <Title className={styles.title}>Admin Login</Title>
         <div className={styles.inputGroup}>
           {inputs.map((input) => (
             <Input
@@ -83,10 +79,6 @@ const Login = () => {
             <button className={styles.btnPrimary} type="submit">
                Login
             </button>
-
-            <button className={`${styles.btnPrimary} ${styles.btnSecondary}`} type="submit">
-              <i className="fa-brands fa-github" ></i> GITHUB
-            </button>
             <Link href="/" className={styles.link}>
               <span>Home Page</span>
             </Link>
@@ -97,20 +89,12 @@ const Login = () => {
   );
 };
 
-export const getServerSideProps =  (ctx) => {
-const myCookie = ctx.req?.cookies || "";
-
-if(myCookie.token === process.env.ADMIN_TOKEN) {
-  return {
-    redirect: {
-      destination: "/admin/profile",
-      permanent: false,
-    }
+export const getServerSideProps = async ({ req }) => {
+  if (isAdmin(req)) {
+    return { redirect: { destination: "/admin/profile", permanent: false } };
   }
-}
-return {
-  props: {},
-}
-}
+  return { props: {} };
+};
+
 export default Login;
   

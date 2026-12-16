@@ -1,11 +1,15 @@
 import React, { useState } from "react";
 import styles from "./input.module.scss"; // SCSS faylı import edilir
 
-const Input = ({ type, errorMessage, touched, placeholder, ...formProps }) => {
+// Bu tiplərdə brauzer öz formatını göstərir, placeholder üstünə düşməməlidir
+const DATE_TYPES = ["date", "time", "datetime-local"];
+
+const Input = ({ type, errorMessage, touched, placeholder, onBlur, ...formProps }) => {
   const [isFocused, setIsFocused] = useState(false);
 
-  // Placeholderin aktiv olması üçün dəyərin olub-olmamasını yoxla
-  const isActive = isFocused || (formProps.value && formProps.value.length > 0);
+  // Formik number sahələrində rəqəm qaytarır, ona görə length yox, boşluq yoxlanılır
+  const hasValue = formProps.value !== undefined && formProps.value !== "";
+  const isActive = isFocused || hasValue || DATE_TYPES.includes(type);
 
   return (
     <div className={styles["input-wrapper"]}>
@@ -16,13 +20,14 @@ const Input = ({ type, errorMessage, touched, placeholder, ...formProps }) => {
           required
           {...formProps}
           onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
+          onBlur={(e) => {
+            setIsFocused(false);
+            onBlur?.(e);
+          }}
         />
-        {type !== "datetime-local" && (
-          <span className={`${styles.placeholder} ${isActive ? styles.active : ""}`}>
-            {placeholder}
-          </span>
-        )}
+        <span className={`${styles.placeholder} ${isActive ? styles.active : ""}`}>
+          {placeholder}
+        </span>
       </label>
       {touched && <span className={styles["error-message"]}>{errorMessage}</span>}
     </div>

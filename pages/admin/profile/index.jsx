@@ -1,13 +1,12 @@
-import Image from "next/image";
 import styles from "./index.module.scss";
 
 import { useState } from "react";
-import Password from "@/components/profile/password";
-import Order from "@/components/profile/order/index";
+import Orders from "@/components/admin/orders";
+import Reservations from "@/components/admin/reservations";
 import { RiAdminFill } from "react-icons/ri";
 import { GiForkKnifeSpoon } from "react-icons/gi";
 import { BiCategory } from "react-icons/bi";
-import { IoIosKey } from "react-icons/io";
+import { MdTableRestaurant } from "react-icons/md";
 import { RiContactsBook2Line } from "react-icons/ri";
 
 import Poruducts from "@/components/admin/products";
@@ -17,23 +16,26 @@ import { toast } from "react-toastify";
 import axios from "axios";
 import { useRouter } from "next/router";
 import AddProduct from "@/components/admin/addProduct";
+import { isAdmin } from "@/util/auth";
+import { getErrorMessage } from "@/util/getErrorMessage";
 
 
 const Profile = () => {
     const [tabs, setTabs] = useState(0)
     const {push} = useRouter()
     const [addPorductModal, setAddPorductModal] = useState(false)
+    const [productsVersion, setProductsVersion] = useState(0)
     const closeAdminAccount = async () => {
       try {
         if(confirm("Are you sure want to close your Admin Account?")){
-          const res = await axios.put(`${process.env.NEXT_PUBLIC_API_URL}/admin`)
+          const res = await axios.put("/api/admin")
           if(res.status === 200){
             push("/admin");
             toast.success("Admin Account Closed!");
           }
         } 
       } catch (error) {
-        console.log(error)
+        toast.error(getErrorMessage(error))
       }
     }
 
@@ -60,8 +62,8 @@ const Profile = () => {
             <button>Category</button>
           </li>
           <li className={styles.menuItem} onClick={() => setTabs(3)}>
-            <IoIosKey className="fa fa-key" />
-            <button>Password</button>
+            <MdTableRestaurant className="fa fa-key" />
+            <button>Reservations</button>
           </li>
           <li className={styles.menuItem} onClick={() => setTabs(4)}>
             <RiContactsBook2Line className="fa fa-key" />
@@ -76,33 +78,37 @@ const Profile = () => {
       </div>
       <div className={styles.content}>
     
-      {tabs === 0 && <Poruducts />}
-      {tabs === 1 && <Order/>}
+      {tabs === 0 && <Poruducts key={productsVersion} />}
+      {tabs === 1 && <Orders/>}
       {tabs === 2 && <Category/>}
-      {tabs === 3 && <Password/>}
+      {tabs === 3 && <Reservations/>}
       {tabs === 4 && <Footer/>}
-    {addPorductModal && <AddProduct setAddPorductModal
-    ={setAddPorductModal} />}
-   <button className={styles.button} onClick={() => setAddPorductModal(true)}>
-    +
-</button>
+      {addPorductModal && (
+        <AddProduct
+          setAddPorductModal={setAddPorductModal}
+          // A new key makes the product list load again
+          onCreated={() => setProductsVersion((version) => version + 1)}
+        />
+      )}
+      {tabs === 0 && (
+        <button
+          className={styles.button}
+          onClick={() => setAddPorductModal(true)}
+          aria-label="Add a new product"
+        >
+          +
+        </button>
+      )}
       </div>
     </div>
   );
 };
-export const getServerSideProps =  (ctx) => {
-  const myCookie = ctx.req?.cookies || "";
-  
-  if(myCookie.token !== process.env.ADMIN_TOKEN) {
-    return {
-      redirect: {
-        destination: "/admin",
-        permanent: false,
-      }
-    }
+
+export const getServerSideProps = async ({ req }) => {
+  if (!isAdmin(req)) {
+    return { redirect: { destination: "/admin", permanent: false } };
   }
-  return {
-    props: {},
-  }
-  }
+  return { props: {} };
+};
+
 export default Profile;

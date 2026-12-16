@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build food-ordering",
+			"type": "shell",
+			"command": "npm run build 2>&1 | ForEach-Object { if (\"$_\" -match 'MONGODB_URI:') { '[MongoDB URI redacted]' } else { \"$_\" } }; exit $LASTEXITCODE",
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}

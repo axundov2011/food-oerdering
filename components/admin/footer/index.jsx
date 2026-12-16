@@ -1,139 +1,102 @@
 import Input from "@/components/form/Input";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./index.module.scss";
-import { FaInstagram, FaFacebook, FaTwitter } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
 import Title from "@/components/ui/Title";
 import { useFormik } from "formik";
+import axios from "axios";
+import { toast } from "react-toastify";
 import { footerSchema } from "@/schema/footer";
+import { SOCIAL_ICONS } from "@/util/constants";
+import { getErrorMessage } from "@/util/getErrorMessage";
+
+const FIELDS = [
+  { name: "location", type: "text", placeholder: "Your Location" },
+  { name: "email", type: "email", placeholder: "Your Email" },
+  { name: "phoneNumber", type: "tel", placeholder: "Your Phone number" },
+  { name: "desc", type: "text", placeholder: "Write a Description" },
+  { name: "day", type: "text", placeholder: "Days, e.g. Everyday" },
+  { name: "time", type: "text", placeholder: "Hours, e.g. 10:00 - 22:00" },
+];
+
+const EMPTY = {
+  location: "",
+  email: "",
+  phoneNumber: "",
+  desc: "",
+  day: "",
+  time: "",
+  socialMedia: [],
+};
 
 const Footer = () => {
-        const [iconName, setIconName] = useState("")
-        const [location, setLocation] = useState("")
-        const [icons, setIcons]  = useState([]);
+  const [initialValues, setInitialValues] = useState(EMPTY);
+  const [link, setLink] = useState("https://");
+  const [iconName, setIconName] = useState("");
 
-        const iconMap = {
-          facebook: <FaFacebook />,
-          twitter: <FaTwitter />,
-          instagram: <FaInstagram />,
+  useEffect(() => {
+    axios
+      .get("/api/footer")
+      .then((res) => res.data && setInitialValues({ ...EMPTY, ...res.data }))
+      .catch((err) => toast.error(getErrorMessage(err)));
+  }, []);
+
+  const { values, errors, touched, handleSubmit, handleChange, handleBlur, setFieldValue } =
+    useFormik({
+      initialValues,
+      enableReinitialize: true,
+      validationSchema: footerSchema,
+      onSubmit: async (values) => {
+        try {
+          await axios.put("/api/footer", values);
+          toast.success("Footer updated");
+        } catch (err) {
+          toast.error(getErrorMessage(err));
         }
+      },
+    });
 
-        const addIcon = () => {
-          if(iconMap[iconName.toLowerCase()]){
-            setIcons([...icons, iconMap[iconName.toLowerCase()]])
-            setIconName("")
-          }
-        }
-      const onSubmit = async (values, actions) => {
-          await new Promise((resolve) => setTimeout(resolve, 4000));
-          actions.resetForm();
-        };
+  const addIcon = () => {
+    const icon = iconName.trim().toLowerCase();
+    if (!SOCIAL_ICONS.includes(icon)) {
+      toast.error(`Icon must be one of: ${SOCIAL_ICONS.join(", ")}`);
+      return;
+    }
+    if (!/^https?:\/\/\S+$/.test(link)) {
+      toast.error("Enter a full link, starting with https://");
+      return;
+    }
+    setFieldValue("socialMedia", [...values.socialMedia, { icon, link }]);
+    setIconName("");
+    setLink("https://");
+  };
 
-      const { values, errors, touched, handleSubmit, handleChange, handleBlur } =
-         useFormik({
-        initialValues: {
-          location: "",
-          email: "",
-          phonNumber: "",
-          desc: "",
-          day: "",
-          time: "",
-        },
-        onSubmit,
-        validationSchema: footerSchema,
-      });
+  const deleteIcon = (index) =>
+    setFieldValue("socialMedia", values.socialMedia.filter((_, i) => i !== index));
 
-      const inputs = [
-          {
-            id: 1,
-            name: "location",
-            type: "text",
-            placeholder: "Your Location",
-            value: values.location,
-            errorMessage: errors.location,
-            touched: touched.location,
-          },
-          {
-            id: 2,
-            name: "email",
-            type: "email",
-            placeholder: "Your Email",
-            value: values.email,
-            errorMessage: errors.email,
-            touched: touched.email,
-          },
-          {
-            id: 3,
-            name: "phonNumber",
-            type: "number",
-            placeholder: "Your Phone number",
-            value: values.phonNumber,
-            errorMessage: errors.phonNumber,
-            touched: touched.phonNumber,
-          },
-          {
-            id: 4,
-            name: "desc",
-            type: "text",
-            placeholder: "Write a Description",
-            value: values.desc,
-            errorMessage: errors.desc,
-            touched: touched.desc,
-          },
-          {
-            id: 5,
-            name: "day",
-            type: "date",
-            placeholder: "Write a Day",
-            value: values.day,
-            errorMessage: errors.day,
-            touched: touched.day,
-          },
-          {
-            id: 6,
-            name: "time",
-            type: "text",
-            placeholder: "Write a Time",
-            value: values.time,
-            errorMessage: errors.time,
-            touched: touched.time,
-          },
-        ];
-      
-
-      const iconDelete = (id) => {
-        setIcons(icons.filter((_, index) => index !== id))
-      }
-        console.log(values, 'values')
-        console.log(icons, 'icons')
-        console.log(iconName, 'iconName')
-        console.log(location, 'location')
   return (
-    <div className={styles.footerSectionWrapper}>
+    <form className={styles.footerSectionWrapper} onSubmit={handleSubmit} noValidate>
       <Title>Footer</Title>
       <div className={styles.footerWrapper}>
-        {
-          inputs.map((input) => (
-            <Input
-            key={input.id}
-            {...input}
+        {FIELDS.map((field) => (
+          <Input
+            key={field.name}
+            {...field}
+            value={values[field.name]}
+            errorMessage={errors[field.name]}
+            touched={touched[field.name]}
             onChange={handleChange}
-            onSubmit={handleSubmit}
-            values={values}
-            />
-          ))
-        }
+            onBlur={handleBlur}
+          />
+        ))}
       </div>
 
       <div className={styles.footerAddLink}>
         <div className={styles.inputGroup}>
           <Input
-            onChange={(e) => {
-              setLocation(e.target.value)
-              setLocation("")
-            }}
-            defaulValue="https://"
-            type="text"  
+            onChange={(e) => setLink(e.target.value)}
+            value={link}
+            type="text"
             placeholder="Link Address"
           />
           <Input
@@ -142,23 +105,23 @@ const Footer = () => {
             type="text"
             placeholder="Icon Name"
           />
-          <button className="btn-primary" onClick={addIcon}>Add</button>
+          <button type="button" className="btn-primary" onClick={addIcon}>Add</button>
         </div>
         <div className={styles.iconWrapper}>
-          {
-            icons.map((item, index) => (
-              <div className={styles.iconItem} key={index}>
-              {item}
-              <MdDelete onClick={() => iconDelete(index)} className={styles.delete} />
+          {values.socialMedia.map((item, index) => (
+            <div className={styles.iconItem} key={index} title={item.link}>
+              <i className={`fab fa-${item.icon}`}></i>
+              <button type="button" onClick={() => deleteIcon(index)} aria-label={`Delete ${item.icon}`}>
+                <MdDelete className={styles.delete} />
+              </button>
             </div>
-            ))
-          }
+          ))}
         </div>
       </div>
       <div className={styles.updateWrapper}>
-        <button className="btn-primary">Update</button>
+        <button type="submit" className="btn-primary">Update</button>
       </div>
-    </div>
+    </form>
   );
 };
 

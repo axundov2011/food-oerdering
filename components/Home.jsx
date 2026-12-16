@@ -6,18 +6,17 @@ import Reservasion from '@/components/Reservasion'
 import MenuWrappers from '@/components/products/meniwrapper'
 import React from 'react'
 
-const Index = ({categoryList}) => {
-  console.log(categoryList, 'categoryList')
+const Home = ({ categoryList, productList }) => {
   return (
     <>
-            <Carusel/>
-            <Campaigns/>
-            <MenuWrappers categoryList={categoryList}/>
-            <About/>
-            <Reservasion/>
-            <Customers/>
+      <Carusel/>
+      <Campaigns/>
+      <MenuWrappers categoryList={categoryList} productList={productList}/>
+      <About/>
+      <Reservasion/>
+      <Customers/>
     </>
   )
 }
 
-export default Index
+export default Home

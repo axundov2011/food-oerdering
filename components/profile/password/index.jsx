@@ -3,36 +3,46 @@ import Title from '../../ui/Title'
 import Input from '../../form/Input'
 import styles from './index.module.scss'
 import { useFormik } from 'formik'
-import { newPassword } from '@/schema/register'
+import { newPasswordSchema } from '@/schema/newPassword'
 import axios from 'axios'
+import { toast } from 'react-toastify'
+import { getErrorMessage } from '@/util/getErrorMessage'
 
-const Password = ({user}) => {
+const Password = () => {
     const onSubmit = async (values, actions) => {
         try {
-          const res = await axios.put(`${process.env.NEXT_PUBLIC_API_URL}/users/${user._id}`, values);
-          console.log(res.data, 'res');
-          
+          await axios.put("/api/users/password", values);
+          actions.resetForm();
+          toast.success("Password changed");
         } catch (err) {
-          console.log(err)
+          toast.error(getErrorMessage(err));
         }
-        actions.resetForm();
-        console.log('values',values)
       };
     const { values, errors, touched, handleSubmit, handleChange, handleBlur } =
        useFormik({
       initialValues: {
+        currentPassword: "",
         password: "",
         confirmPassword: "",
       },
       onSubmit,
-      validationSchema: newPassword,
+      validationSchema: newPasswordSchema,
     });
     const inputs = [
+        {
+          id: 0,
+          name: "currentPassword",
+          type: "password",
+          placeholder: "Your Current Password",
+          value: values.currentPassword,
+          errorMessage: errors.currentPassword,
+          touched: touched.currentPassword,
+        },
         {
           id: 1,
           name: "password",
           type: "password",
-          placeholder: "Your Password",
+          placeholder: "Your New Password",
           value: values.password,
           errorMessage: errors.password,
           touched: touched.password,
@@ -41,7 +51,7 @@ const Password = ({user}) => {
           id: 2,
           name: "confirmPassword",
           type: "password",
-          placeholder: "Your confirmPassword",
+          placeholder: "Your New Password Again",
           value: values.confirmPassword,
           errorMessage: errors.confirmPassword,
           touched: touched.confirmPassword,
@@ -51,7 +61,7 @@ const Password = ({user}) => {
   return (
     <div>
          <form className={styles.formContainer} onSubmit={handleSubmit}>
-  <Title addClass={styles.title}>Password</Title>
+  <Title className={styles.title}>Password</Title>
   <div className={styles.formGrid}>
     {inputs.map((input) => (
       <Input

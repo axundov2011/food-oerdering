@@ -1,22 +1,15 @@
 import MenuWrappers from "@/components/products/meniwrapper";
-import axios from "axios";
+import { getMenuProps } from "@/util/pageData";
 import React from "react";
 
-const index = ({categoryList}) => {
+const Menu = ({ categoryList, productList }) => {
   return (
     <div className="pt-10">
-      <MenuWrappers categoryList={categoryList} />
+      <MenuWrappers categoryList={categoryList} productList={productList} />
     </div>
   );
 };
 
-export default index;
+export default Menu;
 
-export const  getServerSideProps = async() => {
-  const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/categories`);
-  return {
-    props: {
-      categoryList: res.data ? res.data : [],
-    },
-  }
-}
+export const getServerSideProps = async () => ({ props: await getMenuProps() });
