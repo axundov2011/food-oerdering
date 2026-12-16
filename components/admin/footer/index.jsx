@@ -1,3 +1,5 @@
+"use client";
+
 import Input from "@/components/form/Input";
 import React, { useEffect, useState } from "react";
 import styles from "./index.module.scss";

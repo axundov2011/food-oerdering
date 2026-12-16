@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react'
 import Title from '../../ui/Title'
 import Input from '../../form/Input'

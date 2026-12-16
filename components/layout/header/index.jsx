@@ -1,10 +1,12 @@
+"use client";
+
 import { useState } from "react";
 import React from "react";
 import styles from "./index.module.scss";
 import Logo from "../../ui/Logo";
 import { FaUserAlt, FaShoppingCart, FaSearch } from "react-icons/fa";
 import { GiHamburgerMenu, GiCancel } from "react-icons/gi";
-import { useRouter } from "next/router";
+import { usePathname } from "next/navigation";
 import Search from "../../ui/Search";
 import Link from "next/link";
 import { useSelector } from "react-redux";
@@ -12,13 +14,13 @@ import { useSelector } from "react-redux";
 const Header = () => {
   const [isSearchModal, setIsSearchModal] = useState(false);
   const [isMenuModal, setIsMenuModal] = useState(false);
-  const router = useRouter();
+  const pathname = usePathname();
   const cart = useSelector((state) => state.cart);
 
   return (
     <div
       className={`${styles.header} ${
-        router.asPath === "/" ? styles.transparent : styles.secondary
+        pathname === "/" ? styles.transparent : styles.secondary
       }`}
     >
       <div className={styles.container}>

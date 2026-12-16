@@ -1,3 +1,5 @@
+"use client";
+
 import ProductImage from "@/components/products/ProductImage";
 import Link from "next/link";
 import React from "react";

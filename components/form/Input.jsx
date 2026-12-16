@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from "react";
 import styles from "./input.module.scss"; // SCSS faylı import edilir
 

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useState } from 'react'
 import ProductImage from '@/components/products/ProductImage'
 import axios from 'axios'
