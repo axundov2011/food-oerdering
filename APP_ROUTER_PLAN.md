@@ -35,7 +35,7 @@ Bu fayl Claude Code üçündür. Mərhələləri ardıcıl icra et.
 - [x] 9. `/profile/[id]`
 - [x] 10. `/admin` və `/admin/profile`
 - [x] 11. `loading`, `error`, `not-found`
-- [ ] 12. Təmizlik və README
+- [x] 12. Təmizlik və README
 
 ## Bu layihəyə aid texniki qaydalar
 

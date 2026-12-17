@@ -42,5 +42,5 @@ export const apiHandler = (methods) => async (req, res) => {
 export const validate = (schema, body) =>
   schema.validate(body ?? {}, { stripUnknown: true });
 
-// Mongoose documents -> plain JSON that getServerSideProps can return.
+// Mongoose documents -> plain JSON that server pages can pass to client components.
 export const toJSON = (value) => JSON.parse(JSON.stringify(value));

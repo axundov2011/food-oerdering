@@ -1,40 +1,99 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Feane: food ordering
 
-## Getting Started
+A restaurant website built with Next.js. Visitors browse the menu, add dishes to a cart, order for cash on delivery and book a table. Signed-in users manage their profile and follow their orders. An admin panel manages products, categories, orders, reservations and the footer.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Menu** with category filter, product pages with sizes and extras, and search
+- **Cart** kept in the browser, so it survives a refresh
+- **Orders**: the server calculates every price from the database; customers follow the status (Payment → Preparing → On the way → Delivered)
+- **Table booking** form
+- **Accounts**: email and password, or GitHub (Google is optional)
+- **Profile**: account details, password change, order history
+- **Admin panel** at `/admin`: products, categories, orders, reservations, footer
+
+## Technologies
+
+| Area | Used |
+|---|---|
+| Framework | Next.js 14 (App Router for pages, `pages/api` for the API), React 18 |
+| Database | MongoDB with Mongoose |
+| Login | NextAuth.js 4 (credentials, GitHub, optional Google) |
+| State | Redux Toolkit (cart) |
+| Forms | Formik and Yup |
+| Styles | Tailwind CSS, Sass modules |
+| Other | axios, react-slick, react-toastify, react-icons, bcryptjs |
+
+## Folder structure
+
+```
+app/                  Pages (App Router)
+  layout.jsx          HTML, fonts, global CSS, header and footer
+  providers.jsx       Session, Redux store, toasts (client)
+  page.jsx            Home page
+  menu/  product/[id]/  cart/  order/[id]/  reservation/  about/
+  auth/login/login/  auth/register/register/
+  profile/[id]/  admin/  admin/profile/
+  not-found.jsx  error.jsx  */loading.jsx
+pages/api/            API routes (backend)
+components/           React components; interactive ones start with "use client"
+layout/               Page frame: header, content, footer
+models/               Mongoose models
+schema/               Yup validation, shared by forms and API
+redux/                Cart slice and localStorage sync
+util/                 Database connection, auth helpers, constants
+scripts/seed.mjs      Sample products
+public/images/        Pictures
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Pages in `app/` are server components: they read the database directly. The interactive parts (forms, cart, tabs) are client components that receive the data as props.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+## Setup
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+Requirements: Node.js 20.6 or newer, and a MongoDB database (for example a free MongoDB Atlas cluster).
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+1. Install the packages:
+   ```bash
+   npm install
+   ```
+2. Copy `.env.example` to `.env` and fill in the values:
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+   | Variable | What it is |
+   |---|---|
+   | `MONGODB_URI` | MongoDB connection string |
+   | `NEXTAUTH_URL` | Address of the site, `http://localhost:3000` locally |
+   | `NEXTAUTH_SECRET` | Long random string |
+   | `GITHUB_ID`, `GITHUB_SECRET` | GitHub OAuth app; callback URL: `<NEXTAUTH_URL>/api/auth/callback/github` |
+   | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Optional; Google login appears only when both are set |
+   | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Admin panel login |
+   | `ADMIN_TOKEN` | Long random string, stored in the admin cookie |
 
-## Learn More
+   A random string can be made with:
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   ```
+   Never commit `.env`: it is listed in `.gitignore`.
+3. Start the development server and open http://localhost:3000:
+   ```bash
+   npm run dev
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+## Sample data
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Create the categories in the admin panel first, then run:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+```bash
+npm run seed
+```
 
-## Deploy on Vercel
+It adds one sample product to each category named Pizza, Hamburger, Drink or Shaurma that has no products yet; other categories are skipped. Running it again does not create duplicates.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm start` | Runs the production build |
+| `npm run lint` | ESLint |
+| `npm run seed` | Sample products (see above) |
