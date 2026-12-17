@@ -1,3 +1,5 @@
+"use client";
+
 import Title from "@/components/ui/Title";
 import Image from "next/image";
 import ProductImage from "@/components/products/ProductImage";
@@ -6,10 +8,6 @@ import styles from "./index.module.scss";
 import { addProduct } from "@/redux/cartSlice";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
-import { isValidObjectId } from "mongoose";
-import Product from "@/models/Product";
-import dbConnect from "@/util/dbConnect";
-import { toJSON } from "@/util/apiHandler";
 import { SIZES, formatPrice } from "@/util/constants";
 
 const SIZE_PIXELS = [32, 48, 64];
@@ -87,15 +85,6 @@ const ProductDetail = ({ product }) => {
       </div>
     </div>
   );
-};
-
-export const getServerSideProps = async ({ params }) => {
-  if (!isValidObjectId(params.id)) return { notFound: true };
-  await dbConnect();
-  const product = await Product.findById(params.id);
-  if (!product) return { notFound: true };
-  // key: switching to another product resets the chosen size and extras
-  return { props: { key: params.id, product: toJSON(product) } };
 };
 
 export default ProductDetail;

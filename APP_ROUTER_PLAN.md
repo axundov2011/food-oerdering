@@ -28,7 +28,7 @@ Bu fayl Claude Code üçündür. Mərhələləri ardıcıl icra et.
 - [x] 2. `app/layout.jsx` və `Providers` + `/about`
 - [x] 3. `/reservation`
 - [x] 4. `/menu` və `/`
-- [ ] 5. `/product/[id]`
+- [x] 5. `/product/[id]`
 - [ ] 6. Server auth köməkçisi + `/order/[id]`
 - [ ] 7. `/cart`
 - [ ] 8. Login və register
