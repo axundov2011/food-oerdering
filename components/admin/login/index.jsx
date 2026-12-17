@@ -1,3 +1,5 @@
+"use client";
+
 import { useFormik } from "formik";
 import styles from "./index.module.scss";
 import Title from "@/components/ui/Title";
@@ -7,11 +9,10 @@ import { adminSchema } from "@/schema/admin";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import axios from "axios";
-import { isAdmin } from "@/util/auth";
 
 const Login = () => {
 
-  const {push} = useRouter();
+  const router = useRouter();
   const onSubmit = async (values, actions) => {
     try {
       const res = await axios.post("/api/admin", values);
@@ -19,7 +20,9 @@ const Login = () => {
       if (res.status === 200) {
         actions.resetForm();
         toast.success("Admin  Login successful");
-        push("/admin/profile");
+        router.push("/admin/profile");
+        // The admin pages are rendered again, now with the admin cookie
+        router.refresh();
       }
     } catch (error) {
       toast.error(error?.response?.data?.message || "An unexpected error occurred.");
@@ -87,13 +90,6 @@ const Login = () => {
       </form>
     </div>
   );
-};
-
-export const getServerSideProps = async ({ req }) => {
-  if (isAdmin(req)) {
-    return { redirect: { destination: "/admin/profile", permanent: false } };
-  }
-  return { props: {} };
 };
 
 export default Login;

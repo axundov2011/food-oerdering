@@ -1,3 +1,5 @@
+"use client";
+
 import styles from "./index.module.scss";
 
 import { useState } from "react";
@@ -14,15 +16,14 @@ import Category from "@/components/admin/category";
 import Footer from "@/components/admin/footer";
 import { toast } from "react-toastify";
 import axios from "axios";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import AddProduct from "@/components/admin/addProduct";
-import { isAdmin } from "@/util/auth";
 import { getErrorMessage } from "@/util/getErrorMessage";
 
 
 const Profile = () => {
     const [tabs, setTabs] = useState(0)
-    const {push} = useRouter()
+    const router = useRouter()
     const [addPorductModal, setAddPorductModal] = useState(false)
     const [productsVersion, setProductsVersion] = useState(0)
     const closeAdminAccount = async () => {
@@ -30,7 +31,9 @@ const Profile = () => {
         if(confirm("Are you sure want to close your Admin Account?")){
           const res = await axios.put("/api/admin")
           if(res.status === 200){
-            push("/admin");
+            router.push("/admin");
+            // Admin pages must not be shown from the cache after logging out
+            router.refresh();
             toast.success("Admin Account Closed!");
           }
         } 
@@ -102,13 +105,6 @@ const Profile = () => {
       </div>
     </div>
   );
-};
-
-export const getServerSideProps = async ({ req }) => {
-  if (!isAdmin(req)) {
-    return { redirect: { destination: "/admin", permanent: false } };
-  }
-  return { props: {} };
 };
 
 export default Profile;
