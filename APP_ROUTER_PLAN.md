@@ -31,7 +31,7 @@ Bu fayl Claude Code üçündür. Mərhələləri ardıcıl icra et.
 - [x] 5. `/product/[id]`
 - [x] 6. Server auth köməkçisi + `/order/[id]`
 - [x] 7. `/cart`
-- [ ] 8. Login və register
+- [x] 8. Login və register
 - [ ] 9. `/profile/[id]`
 - [ ] 10. `/admin` və `/admin/profile`
 - [ ] 11. `loading`, `error`, `not-found`

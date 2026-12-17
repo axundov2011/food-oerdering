@@ -1,3 +1,5 @@
+"use client";
+
 import { useFormik } from "formik";
 import styles from "./register.module.scss";
 import Title from "@/components/ui/Title";
@@ -6,7 +8,7 @@ import { registerSchema } from "@/schema/register";
 import Link from "next/link";
 import axios from "axios";
 import { toast } from "react-toastify";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { getErrorMessage } from "@/util/getErrorMessage";
 
 const Register = () => {

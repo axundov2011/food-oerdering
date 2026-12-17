@@ -1,3 +1,5 @@
+"use client";
+
 import { useFormik } from "formik";
 import styles from "./login.module.scss";
 import Title from "@/components/ui/Title";
@@ -6,9 +8,8 @@ import Link from "next/link";
 import { loginSchema } from "@/schema/login";
 import { getSession, signIn } from "next-auth/react";
 import { useEffect } from "react";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import { getUserId } from "@/util/auth";
 
 // Errors that NextAuth puts in the address after a failed GitHub/Google login
 const OAUTH_ERRORS = {
@@ -16,16 +17,17 @@ const OAUTH_ERRORS = {
   EmailRequired: "Your account has no email address that we can read.",
 };
 
-const Login = () => {
-  const { push, query } = useRouter();
+// from and error come from the address, read by the server page.
+const Login = ({ from, error }) => {
+  const router = useRouter();
 
   useEffect(() => {
-    if (query.error) {
-      toast.error(OAUTH_ERRORS[query.error] ?? "Login failed. Please try again.", {
+    if (error) {
+      toast.error(OAUTH_ERRORS[error] ?? "Login failed. Please try again.", {
         toastId: "login-error",
       });
     }
-  }, [query.error]);
+  }, [error]);
 
   const onSubmit = async ({ email, password }) => {
     const res = await signIn("credentials", { redirect: false, email, password });
@@ -34,7 +36,9 @@ const Login = () => {
       return;
     }
     const session = await getSession();
-    push(query.from === "cart" ? "/cart" : `/profile/${session.user.id}`);
+    router.push(from === "cart" ? "/cart" : `/profile/${session.user.id}`);
+    // Pages rendered before the login must be rendered again for the new user
+    router.refresh();
   };
 
   const { values, errors, touched, handleSubmit, handleChange, handleBlur } =
@@ -89,7 +93,7 @@ const Login = () => {
             <button className={styles.btnPrimary} type="submit">Login</button>
             <button className={`${styles.btnPrimary} ${styles.btnSecondary}`} type="button" onClick={() =>
               // This page forwards signed-in users to their own profile
-              signIn("github", { callbackUrl: query.from === "cart" ? "/cart" : "/auth/login/login" })
+              signIn("github", { callbackUrl: from === "cart" ? "/cart" : "/auth/login/login" })
             }>
               <i className="fa-brands fa-github"></i> GITHUB
             </button>
@@ -101,16 +105,6 @@ const Login = () => {
       </form>
     </div>
   );
-};
-
-
-export const getServerSideProps = async ({ req, res, query }) => {
-  const userId = await getUserId(req, res);
-  if (userId) {
-    const destination = query.from === "cart" ? "/cart" : `/profile/${userId}`;
-    return { redirect: { destination, permanent: false } };
-  }
-  return { props: {} };
 };
 
 export default Login;
