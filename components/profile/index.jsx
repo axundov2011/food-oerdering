@@ -1,26 +1,26 @@
+"use client";
+
 import { FaUserCircle } from "react-icons/fa";
 import styles from "./index.module.scss";
 
 import { useState } from "react";
 import Account from "@/components/profile/account";
 import Password from "@/components/profile/password";
-import Order from "../../components/profile/order/index";
-import { useRouter } from "next/router";
+import Order from "@/components/profile/order";
+import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import User from "@/models/User";
-import dbConnect from "@/util/dbConnect";
-import { toJSON } from "@/util/apiHandler";
-import { getUserId } from "@/util/auth";
 
 const Profile = ({ user: initialUser }) => {
     const [user, setUser] = useState(initialUser);
     const [tabs, setTabs] = useState(0);
-    const { push } = useRouter();
+    const router = useRouter();
 
     const handleSignOut = async () => {
       if (!confirm("Are you sure want to sign out?")) return;
       await signOut({ redirect: false });
-      push("/auth/login/login");
+      router.push("/auth/login/login");
+      // Pages rendered for the signed-in user must not be shown from the cache
+      router.refresh();
     };
 
   return (
@@ -62,22 +62,6 @@ const Profile = ({ user: initialUser }) => {
       </div>
     </div>
   );
-};
-
-export const getServerSideProps = async ({ req, res, params }) => {
-  const userId = await getUserId(req, res);
-  if (!userId) {
-    return { redirect: { destination: "/auth/login/login", permanent: false } };
-  }
-  // Everybody sees only their own profile
-  if (params.id !== userId) {
-    return { redirect: { destination: `/profile/${userId}`, permanent: false } };
-  }
-
-  await dbConnect();
-  const user = await User.findById(userId);
-  if (!user) return { notFound: true };
-  return { props: { user: toJSON(user) } };
 };
 
 export default Profile;

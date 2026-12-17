@@ -32,7 +32,7 @@ Bu fayl Claude Code üçündür. Mərhələləri ardıcıl icra et.
 - [x] 6. Server auth köməkçisi + `/order/[id]`
 - [x] 7. `/cart`
 - [x] 8. Login və register
-- [ ] 9. `/profile/[id]`
+- [x] 9. `/profile/[id]`
 - [ ] 10. `/admin` və `/admin/profile`
 - [ ] 11. `loading`, `error`, `not-found`
 - [ ] 12. Təmizlik və README
