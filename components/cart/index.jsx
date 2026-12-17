@@ -1,18 +1,17 @@
+"use client";
+
 import ProductImage from "@/components/products/ProductImage";
 import Link from "next/link";
 import axios from "axios";
 import { useFormik } from "formik";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
-import Title from "../../components/ui/Title";
+import Title from "@/components/ui/Title";
 import Input from "@/components/form/Input";
 import styles from "./index.module.scss";
 import { reset, selectTotal, setQuantity } from "@/redux/cartSlice";
 import { checkoutSchema } from "@/schema/order";
-import User from "@/models/User";
-import dbConnect from "@/util/dbConnect";
-import { getUserId } from "@/util/auth";
 import { SIZES, formatPrice } from "@/util/constants";
 import { getErrorMessage } from "@/util/getErrorMessage";
 
@@ -38,7 +37,7 @@ const Cart = ({ isLoggedIn, phoneNumber, address }) => {
           })),
         });
         dispatch(reset());
-        await push(`/order/${res.data._id}`);
+        push(`/order/${res.data._id}`);
       } catch (err) {
         toast.error(getErrorMessage(err));
       }
@@ -136,22 +135,6 @@ const Cart = ({ isLoggedIn, phoneNumber, address }) => {
       </form>
     </div>
   );
-};
-
-export const getServerSideProps = async ({ req, res }) => {
-  const userId = await getUserId(req, res);
-  let user = null;
-  if (userId) {
-    await dbConnect();
-    user = await User.findById(userId);
-  }
-  return {
-    props: {
-      isLoggedIn: Boolean(user),
-      phoneNumber: user?.phoneNumber ?? "",
-      address: user?.address ?? "",
-    },
-  };
 };
 
 export default Cart;
