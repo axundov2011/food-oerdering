@@ -1,11 +1,15 @@
 import Image from "next/image";
 import { isValidObjectId } from "mongoose";
+import { notFound, redirect } from "next/navigation";
 import styles from "./index.module.scss";
 import OrderModel from "@/models/Order";
 import dbConnect from "@/util/dbConnect";
 import { toJSON } from "@/util/apiHandler";
-import { getUserId, isAdmin } from "@/util/auth";
+import { getCurrentUserId, isAdminRequest } from "@/util/authServer";
 import { ORDER_STATUSES, formatPrice } from "@/util/constants";
+
+// Checks the session and the admin cookie on every request.
+export const dynamic = "force-dynamic";
 
 const STATUS_IMAGES = [
   "/images/paid.png",
@@ -14,7 +18,18 @@ const STATUS_IMAGES = [
   "/images/delivered.png",
 ];
 
-const Order = ({ order }) => {
+export default async function OrderPage({ params }) {
+  const userId = await getCurrentUserId();
+  const admin = isAdminRequest();
+  if (!userId && !admin) redirect("/auth/login/login");
+  if (!isValidObjectId(params.id)) notFound();
+
+  await dbConnect();
+  const found = await OrderModel.findById(params.id);
+  // Someone else's order looks the same as a missing one
+  if (!found || (!admin && found.user.toString() !== userId)) notFound();
+  const order = toJSON(found);
+
   return (
     <div className={styles.container}>
       {/* Sifariş Cədvəli */}
@@ -70,21 +85,4 @@ const Order = ({ order }) => {
       </div>
     </div>
   );
-};
-
-export const getServerSideProps = async ({ req, res, params }) => {
-  const userId = await getUserId(req, res);
-  const admin = isAdmin(req);
-  if (!userId && !admin) {
-    return { redirect: { destination: "/auth/login/login", permanent: false } };
-  }
-  if (!isValidObjectId(params.id)) return { notFound: true };
-
-  await dbConnect();
-  const order = await OrderModel.findById(params.id);
-  // Someone else's order looks the same as a missing one
-  if (!order || (!admin && order.user.toString() !== userId)) return { notFound: true };
-  return { props: { order: toJSON(order) } };
-};
-
-export default Order;
+}
