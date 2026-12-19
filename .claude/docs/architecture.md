@@ -14,7 +14,7 @@
 | `layout/Layout.js` | | Header + səhifə + Footer |
 | `scripts/seed.mjs` | Node | Nümunə məhsullar |
 
-`@/` layihənin kök qovluğudur (`jsconfig.json`).
+`@/` layihənin kök qovluğudur (`tsconfig.json`).
 
 ## `util/` faylları
 
