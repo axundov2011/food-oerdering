@@ -41,7 +41,7 @@ Bu fayl Claude Code üçündür. `APP_ROUTER_PLAN.md`-in davamıdır (mərhələ
 
 **A hissəsi: TypeScript (branch `typescript`)**
 - [x] 13. Quraşdırma
-- [ ] 14. Ümumi tiplər, `schema/`, sadə `util/` faylları
+- [x] 14. Ümumi tiplər, `schema/`, sadə `util/` faylları
 - [ ] 15. `models/`, `dbConnect` və seed
 - [ ] 16. `redux/`, giriş sistemi və `pages/api/`
 - [ ] 17. `components/`

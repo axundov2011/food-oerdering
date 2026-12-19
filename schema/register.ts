@@ -14,5 +14,7 @@ export const registerSchema = Yup.object({
     // )
   confirmPassword: Yup.string()
     .required("Confirm password is required.")
-    .oneOf([Yup.ref("password"), null], "Passwords must match."),
+    .oneOf([Yup.ref("password")], "Passwords must match."),
 });
+
+export type RegisterValues = Yup.InferType<typeof registerSchema>;

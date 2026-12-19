@@ -24,7 +24,7 @@ const OrderSchema = new mongoose.Schema(
     ],
     total: { type: Number, required: true },
     method: { type: String, default: "cash" },
-    // Index in ORDER_STATUSES (util/constants.js)
+    // Index in ORDER_STATUSES (util/constants.ts)
     status: { type: Number, default: 0 },
   },
   { timestamps: true }

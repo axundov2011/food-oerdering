@@ -9,6 +9,7 @@
 | `components/` | qarışıq | Ekran hissələri. Hook və ya handler olanlar `"use client"` ilə başlayır |
 | `models/` | server | Mongoose modelləri: User, Product, Category, Order, Reservation, Footer |
 | `schema/` | hər ikisi | Yup sxemləri. Həm formalar, həm API eyni sxemi işlədir |
+| `types/` | yalnız kod yazanda | Brauzerə çatan məlumatın tipləri (`Product`, `Order`...). Forma tipləri `schema/`-dadır |
 | `redux/` | brauzer | Səbət (`cartSlice`) və `localStorage` sinxronu (`persistCart`) |
 | `util/` | çoxu server | Aşağıdakı cədvələ bax |
 | `layout/Layout.js` | | Header + səhifə + Footer |

@@ -22,3 +22,5 @@ export const footerSchema = Yup.object({
     )
     .default([]),
 });
+
+export type FooterValues = Yup.InferType<typeof footerSchema>;

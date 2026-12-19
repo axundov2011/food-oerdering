@@ -20,3 +20,5 @@ export const productSchema = Yup.object({
     .of(Yup.object({ text: Yup.string().required("Extra name is required."), price }))
     .default([]),
 });
+
+export type ProductValues = Yup.InferType<typeof productSchema>;

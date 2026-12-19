@@ -19,7 +19,7 @@ Yazan və silən bütün API-lər `requireAdmin` ilə başlayır.
 - Sahələr: `title` (60), `desc` (300), `category` (kateqoriyanın **adı**, id deyil), `img`, `prices` (3 qiymət: Small, Medium, Large), `extraOptions: [{ text, price }]`.
 - Şəkil: brauzerdə `shrinkImage` ilə 800 px-ə kiçildilir, WebP data URL kimi bazaya yazılır. `productSchema` yalnız PNG, JPEG, WebP data URL qəbul edir. `POST /api/products` limiti 3 MB.
 - `Product.toJSON` data URL-i `/api/products/[id]/image` ünvanı ilə əvəz edir, şəkli həmin route verir. Siyahılar belə yüngül qalır.
-- Şəkil yoxdursa və ya açılmırsa: `util/productImage.js` kateqoriyaya görə əvəz şəkil.
+- Şəkil yoxdursa və ya açılmırsa: `util/productImage.ts` kateqoriyaya görə əvəz şəkil.
 - Yeni məhsuldan sonra panel `key`-i dəyişir (`productsVersion`) və siyahı yenidən yüklənir.
 - **Məhsulu redaktə etmək mümkün deyil**, yalnız əlavə etmək və silmək.
 

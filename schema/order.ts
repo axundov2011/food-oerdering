@@ -25,3 +25,6 @@ export const orderSchema = checkoutSchema.shape({
     .max(50)
     .required("Your cart is empty."),
 });
+
+export type CheckoutValues = Yup.InferType<typeof checkoutSchema>;
+export type OrderValues = Yup.InferType<typeof orderSchema>;

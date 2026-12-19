@@ -17,3 +17,5 @@ export const  profileSchema = Yup.object({
     bio: Yup.string()
     .required("Bio is required."),  
 })
+
+export type ProfileValues = Yup.InferType<typeof profileSchema>;

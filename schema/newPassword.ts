@@ -9,3 +9,5 @@ export const newPasswordSchema = Yup.object({
     .required("Confirm password is required.")
     .oneOf([Yup.ref("password")], "Passwords must match."),
 });
+
+export type NewPasswordValues = Yup.InferType<typeof newPasswordSchema>;

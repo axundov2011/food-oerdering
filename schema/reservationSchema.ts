@@ -18,3 +18,5 @@ export const reservationSchema = Yup.object({
     .required("Date is required.")
     .matches(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/, "Date is invalid."),
 });
+
+export type ReservationValues = Yup.InferType<typeof reservationSchema>;
