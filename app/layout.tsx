@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "@/styles/globals.css";
@@ -5,12 +7,12 @@ import "react-toastify/dist/ReactToastify.css";
 import Layout from "@/layout/Layout";
 import Providers from "./providers";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Feane",
   description: "Browse the menu, order food online and book a table at Feane.",
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>

@@ -6,9 +6,11 @@ import { getCurrentUserId } from "@/util/authServer";
 export const dynamic = "force-dynamic";
 
 // A repeated parameter (?from=a&from=b) arrives as an array: keep only text.
-const text = (value) => (typeof value === "string" ? value : null);
+const text = (value: string | string[] | undefined) => (typeof value === "string" ? value : null);
 
-export default async function LoginPage({ searchParams }) {
+type Props = { searchParams: Record<string, string | string[] | undefined> };
+
+export default async function LoginPage({ searchParams }: Props) {
   const from = text(searchParams.from);
   const userId = await getCurrentUserId();
   if (userId) redirect(from === "cart" ? "/cart" : `/profile/${userId}`);

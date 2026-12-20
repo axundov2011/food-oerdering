@@ -7,7 +7,7 @@ paths:
 # Səhifə və komponent qaydaları
 
 ## Server və client
-- `app/.../page.jsx` server komponentidir: bazadan oxuyur, girişi yoxlayır, məlumatı props kimi ötürür.
+- `app/.../page.tsx` server komponentidir: bazadan oxuyur, girişi yoxlayır, məlumatı props kimi ötürür.
 - `useState`, `useEffect`, `onClick`, Formik, Redux, `useRouter` varsa, faylın birinci sətri `"use client";` olmalıdır.
 - Hook yoxdursa `"use client"` yazma: komponent server komponenti qalsın.
 - Client komponentə bunları import etmə: `models/*`, `util/dbConnect`, `util/auth`, `util/authServer`, `util/pageData`, `util/apiHandler`.
@@ -31,3 +31,12 @@ paths:
 - Mövcud üslub: Tailwind sinifləri və komponentin yanındakı `*.module.scss`. Yeni UI kitabxanası əlavə etmə.
 - Rənglər: `tailwind.config.js`-dəki `primary`, `secondary`, `danger`, `success`.
 - Düymə və ikonlara `aria-label`, şəkillərə `alt` ver.
+
+## TypeScript
+- Yeni fayl yalnız `.ts` və ya `.tsx`. `any`, `@ts-ignore`, `@ts-nocheck` yazma. Tip bilinmirsə, `unknown` işlət və yoxla. `as` yalnız başqa yol olmayanda, səbəbi şərhdə.
+- Props üçün `type Props = { ... }` yaz, `React.FC` işlətmə. Bir-iki sahə varsa, tip yerində yazıla bilər.
+- Brauzerə çatan məlumatın tipləri `types/index.ts`-dədir (`Product`, `Order`, `User`...). Yeni sahə əlavə edəndə onu da yenilə.
+- Serverdə `toJSON<Product>(doc)`, brauzerdə `axios.get<Product[]>(...)`.
+- Formik: `useFormik<LoginValues>`, tip `schema/`-dan gəlir.
+- Redux: `redux/hooks`-dan `useAppSelector`, `useAppDispatch`.
+- TypeScript-in özü anladığı yerdə tip yazma.

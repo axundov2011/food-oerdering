@@ -17,6 +17,7 @@ A restaurant website built with Next.js. Visitors browse the menu, add dishes to
 | Area | Used |
 |---|---|
 | Framework | Next.js 14 (App Router for pages, `pages/api` for the API), React 18 |
+| Language | TypeScript 5 in strict mode |
 | Database | MongoDB with Mongoose |
 | Login | NextAuth.js 4 (credentials, GitHub, optional Google) |
 | State | Redux Toolkit (cart) |
@@ -28,19 +29,20 @@ A restaurant website built with Next.js. Visitors browse the menu, add dishes to
 
 ```
 app/                  Pages (App Router)
-  layout.jsx          HTML, fonts, global CSS, header and footer
-  providers.jsx       Session, Redux store, toasts (client)
-  page.jsx            Home page
+  layout.tsx          HTML, fonts, global CSS, header and footer
+  providers.tsx       Session, Redux store, toasts (client)
+  page.tsx            Home page
   menu/  product/[id]/  cart/  order/[id]/  reservation/  about/
   auth/login/login/  auth/register/register/
   profile/[id]/  admin/  admin/profile/
-  not-found.jsx  error.jsx  */loading.jsx
+  not-found.tsx  error.tsx  */loading.tsx
 pages/api/            API routes (backend)
 components/           React components; interactive ones start with "use client"
 layout/               Page frame: header, content, footer
 models/               Mongoose models
 schema/               Yup validation, shared by forms and API
-redux/                Cart slice and localStorage sync
+types/                Types of the data the browser receives, NextAuth additions
+redux/                Cart slice, typed hooks and localStorage sync
 util/                 Database connection, auth helpers, constants
 scripts/seed.ts       Sample products
 public/images/        Pictures
@@ -96,4 +98,5 @@ It adds one sample product to each category named Pizza, Hamburger, Drink or Sha
 | `npm run build` | Production build |
 | `npm start` | Runs the production build |
 | `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript check; after a fresh clone run `npm run build` once before it |
 | `npm run seed` | Sample products (see above) |

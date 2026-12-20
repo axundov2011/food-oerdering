@@ -7,6 +7,7 @@ import dbConnect from "@/util/dbConnect";
 import { toJSON } from "@/util/apiHandler";
 import { getCurrentUserId, isAdminRequest } from "@/util/authServer";
 import { ORDER_STATUSES, formatPrice } from "@/util/constants";
+import type { Order } from "@/types";
 
 // Checks the session and the admin cookie on every request.
 export const dynamic = "force-dynamic";
@@ -18,7 +19,7 @@ const STATUS_IMAGES = [
   "/images/delivered.png",
 ];
 
-export default async function OrderPage({ params }) {
+export default async function OrderPage({ params }: { params: { id: string } }) {
   const userId = await getCurrentUserId();
   const admin = isAdminRequest();
   if (!userId && !admin) redirect("/auth/login/login");
@@ -28,7 +29,7 @@ export default async function OrderPage({ params }) {
   const found = await OrderModel.findById(params.id);
   // Someone else's order looks the same as a missing one
   if (!found || (!admin && found.user.toString() !== userId)) notFound();
-  const order = toJSON(found);
+  const order = toJSON<Order>(found);
 
   return (
     <div className={styles.container}>

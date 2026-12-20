@@ -45,7 +45,7 @@ Bu fayl Claude Code üçündür. `APP_ROUTER_PLAN.md`-in davamıdır (mərhələ
 - [x] 15. `models/`, `dbConnect` və seed
 - [x] 16. `redux/`, giriş sistemi və `pages/api/`
 - [x] 17. `components/`
-- [ ] 18. `app/`, `layout/` və yekun sərtləşdirmə
+- [x] 18. `app/`, `layout/` və yekun sərtləşdirmə
 
 **B hissəsi: Responsiv dizayn (branch `responsive-ui`)**
 - [ ] 19. Ortaq əsas: rənglər, boşluqlar, `container`

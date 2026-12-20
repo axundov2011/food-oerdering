@@ -15,3 +15,10 @@ paths:
 - Şifrəni heç vaxt cavabda qaytarma (`select: false` və `toJSON` bunu təmin edir).
 - Böyük body lazımdırsa, yalnız həmin route-da `export const config = { api: { bodyParser: { sizeLimit } } }`.
 - Yeni sahə əlavə edəndə model, Yup sxemi və `.claude/docs/` içindəki sənəd birlikdə yenilənir.
+
+## TypeScript
+- Yeni fayl yalnız `.ts` və ya `.tsx`. `any`, `@ts-ignore`, `@ts-nocheck` yazma. Tip bilinmirsə, `unknown` işlət və yoxla. `as` yalnız başqa yol olmayanda, səbəbi şərhdə.
+- Ünvandakı id `getId(req)` ilə oxunur, `req.query.id` birbaşa yox: onun tipi massiv də ola bilər.
+- Forma tipləri sxemdən çıxır (`InferType`), model tipləri `InferSchemaType` ilə. Əl ilə təkrar yazma.
+- Modelin `toJSON` ayarını `new Schema(...)`-nın içində yox, sonra `Schema.set("toJSON", ...)` ilə ver, yoxsa sahələrin tipi itir.
+- Tip yalnız kod yazılanda yoxlayır. Gələn məlumatı yenə `validate()` yoxlamalıdır.

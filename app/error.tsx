@@ -4,9 +4,12 @@ import { useEffect } from "react";
 import Link from "next/link";
 import Title from "@/components/ui/Title";
 
+// digest: number of the same error in the server log
+type Props = { error: Error & { digest?: string }; reset: () => void };
+
 // Shown when a page throws, for example when the database cannot be reached.
 // Error boundaries are React class features, so this file must be a client one.
-export default function Error({ error, reset }) {
+export default function Error({ error, reset }: Props) {
   useEffect(() => {
     // The browser console gets the message; details stay in the server log.
     console.error(error);

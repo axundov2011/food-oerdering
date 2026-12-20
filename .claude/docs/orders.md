@@ -10,16 +10,16 @@
 - `key` = məhsul + ölçü + əlavələrin id-ləri. Eyni məhsul başqa ölçü və ya əlavə ilə ayrıca sətirdir.
 - `quantity` ən çox `MAX_QUANTITY` (50). `setQuantity` 0 olanda sətir silinir.
 - Əməliyyatlar: `addProduct`, `setQuantity`, `restore`, `reset`. Cəm: `selectTotal`.
-- `redux/persistCart.ts` səbəti `localStorage`-ın `cart` açarında saxlayır. Server və brauzer HTML-i eyni olsun deyə yalnız ilk render-dən sonra yüklənir (`providers.jsx`).
+- `redux/persistCart.ts` səbəti `localStorage`-ın `cart` açarında saxlayır. Server və brauzer HTML-i eyni olsun deyə yalnız ilk render-dən sonra yüklənir (`providers.tsx`).
 
 Səbətdəki `price` yalnız göstərmək üçündür. Sifarişdə nəzərə alınmır.
 
 ## Sifariş axını
 
-1. `app/cart/page.jsx` (server): giriş varsa, istifadəçinin telefonunu və ünvanını oxuyur.
+1. `app/cart/page.tsx` (server): giriş varsa, istifadəçinin telefonunu və ünvanını oxuyur.
 2. `components/cart` (client): Formik `checkoutSchema` ilə telefonu və ünvanı yoxlayır.
 3. `POST /api/orders` göndərilir: `{ phoneNumber, address, items: [{ productId, size, extras: [id], quantity }] }`. **Qiymət göndərilmir.**
-4. `pages/api/orders/index.js`:
+4. `pages/api/orders/index.ts`:
    - `requireUser`, `orderSchema` ilə yoxlama
    - məhsulları bazadan oxuyur; qiymət = `prices[size]` + əlavələrin qiyməti
    - məhsul və ya əlavə tapılmasa → 400

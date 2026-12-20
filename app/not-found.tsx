@@ -1,7 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Title from "@/components/ui/Title";
 
-export const metadata = { title: "Page not found | Feane" };
+export const metadata: Metadata = { title: "Page not found | Feane" };
 
 // Shown for unknown addresses and wherever a page calls notFound().
 export default function NotFound() {
