@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, { type InferSchemaType, type Model } from "mongoose";
 
 const OrderSchema = new mongoose.Schema(
   {
@@ -30,4 +30,10 @@ const OrderSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-export default mongoose.models.Order || mongoose.model("Order", OrderSchema);
+// As stored in the database: ObjectId and Date, not the strings of types/index.ts
+export type OrderRecord = InferSchemaType<typeof OrderSchema>;
+
+const Order: Model<OrderRecord> =
+  mongoose.models.Order || mongoose.model("Order", OrderSchema);
+
+export default Order;

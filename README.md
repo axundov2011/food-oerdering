@@ -42,7 +42,7 @@ models/               Mongoose models
 schema/               Yup validation, shared by forms and API
 redux/                Cart slice and localStorage sync
 util/                 Database connection, auth helpers, constants
-scripts/seed.mjs      Sample products
+scripts/seed.ts       Sample products
 public/images/        Pictures
 ```
 

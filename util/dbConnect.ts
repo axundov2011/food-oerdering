@@ -1,12 +1,19 @@
 import mongoose from "mongoose";
 
-let cached = global.mongoose;
+type Cache = {
+  conn: typeof mongoose | null;
+  promise: Promise<typeof mongoose> | null;
+};
 
-if (!cached) {
-  cached = global.mongoose = { conn: null, promise: null };
+// Tells TypeScript about our own global variable. "var" is required here.
+declare global {
+  var mongoose: Cache | undefined;
 }
 
-async function dbConnect() {
+const cached: Cache = global.mongoose ?? { conn: null, promise: null };
+global.mongoose = cached;
+
+async function dbConnect(): Promise<typeof mongoose> {
   if (cached.conn) {
     return cached.conn;
   }

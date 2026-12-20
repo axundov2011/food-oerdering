@@ -13,7 +13,7 @@
 | `redux/` | brauzer | Səbət (`cartSlice`) və `localStorage` sinxronu (`persistCart`) |
 | `util/` | çoxu server | Aşağıdakı cədvələ bax |
 | `layout/Layout.js` | | Header + səhifə + Footer |
-| `scripts/seed.mjs` | Node | Nümunə məhsullar |
+| `scripts/seed.ts` | Node | Nümunə məhsullar |
 
 `@/` layihənin kök qovluğudur (`tsconfig.json`).
 
