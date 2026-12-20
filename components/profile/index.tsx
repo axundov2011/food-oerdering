@@ -9,8 +9,9 @@ import Password from "@/components/profile/password";
 import Order from "@/components/profile/order";
 import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
+import type { User } from "@/types";
 
-const Profile = ({ user: initialUser }) => {
+const Profile = ({ user: initialUser }: { user: User }) => {
     const [user, setUser] = useState(initialUser);
     const [tabs, setTabs] = useState(0);
     const router = useRouter();

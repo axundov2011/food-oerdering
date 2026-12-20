@@ -4,9 +4,10 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import Title from "../../ui/Title";
 import styles from "./footer.module.scss";
+import type { FooterData } from "@/types";
 
 // Shown until the admin saves the footer for the first time
-const DEFAULTS = {
+const DEFAULTS: FooterData = {
   location: "Location",
   phoneNumber: "+01 1234567890",
   email: "demo@gmail.com",
@@ -17,11 +18,11 @@ const DEFAULTS = {
 };
 
 const Footer = () => {
-  const [footer, setFooter] = useState(DEFAULTS);
+  const [footer, setFooter] = useState<FooterData>(DEFAULTS);
 
   useEffect(() => {
     axios
-      .get("/api/footer")
+      .get<FooterData | null>("/api/footer")
       .then((res) => res.data && setFooter(res.data))
       .catch(() => {}); // the defaults stay on the page
   }, []);

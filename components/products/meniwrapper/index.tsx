@@ -4,10 +4,13 @@ import React, { useState } from "react";
 import Title from "../../ui/Title";
 import MenuItem from "../menuItem";
 import styles from "./index.module.scss";
+import type { Category, Product } from "@/types";
 
 const ALL = "All";
 
-const MenuWrappers = ({ categoryList = [], productList = [] }) => {
+type Props = { categoryList?: Category[]; productList?: Product[] };
+
+const MenuWrappers = ({ categoryList = [], productList = [] }: Props) => {
   const [activeCategory, setActiveCategory] = useState(ALL);
 
   const products =

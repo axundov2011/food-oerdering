@@ -1,7 +1,7 @@
 import Image from "next/image";
 import React from "react";
 
-const CustomersItem =  ({imgSrc}) => {
+const CustomersItem =  ({imgSrc}: { imgSrc: string }) => {
   return (
     <div className="mt-5 mx-4">
       <div className="p-6 bg-secondary text-white rounded-[5px]">

@@ -7,21 +7,22 @@ import Input from "@/components/form/Input";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { getErrorMessage } from "@/util/getErrorMessage";
+import type { Category as CategoryData } from "@/types";
 
 const Category = () => {
   const [inputText, setInputText] = useState("");
-  const [categories, setCategories] = useState([]);
+  const [categories, setCategories] = useState<CategoryData[]>([]);
 
   useEffect(() => {
     axios
-      .get("/api/categories")
+      .get<CategoryData[]>("/api/categories")
       .then((res) => setCategories(res.data))
       .catch((err) => toast.error(getErrorMessage(err)));
   }, []);
 
   const createCategory = async () => {
     try {
-      const res = await axios.post("/api/categories", { title: inputText });
+      const res = await axios.post<CategoryData>("/api/categories", { title: inputText });
       setCategories((prev) => [...prev, res.data]);
       setInputText("");
     } catch (err) {
@@ -29,7 +30,7 @@ const Category = () => {
     }
   };
 
-  const handleDelete = async (id) => {
+  const handleDelete = async (id: string) => {
     if (!confirm("Are you sure you want to delete this category?")) return;
     try {
       await axios.delete(`/api/categories/${id}`);

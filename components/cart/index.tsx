@@ -5,29 +5,32 @@ import Link from "next/link";
 import axios from "axios";
 import { useFormik } from "formik";
 import { useRouter } from "next/navigation";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { toast } from "react-toastify";
 import Title from "@/components/ui/Title";
 import Input from "@/components/form/Input";
 import styles from "./index.module.scss";
 import { reset, selectTotal, setQuantity } from "@/redux/cartSlice";
-import { checkoutSchema } from "@/schema/order";
+import { checkoutSchema, type CheckoutValues } from "@/schema/order";
 import { SIZES, formatPrice } from "@/util/constants";
 import { getErrorMessage } from "@/util/getErrorMessage";
+import type { CartItem, Order } from "@/types";
 
-const Cart = ({ isLoggedIn, phoneNumber, address }) => {
-  const products = useSelector((state) => state.cart.products);
-  const total = useSelector(selectTotal);
-  const dispatch = useDispatch();
+type Props = { isLoggedIn: boolean; phoneNumber: string; address: string };
+
+const Cart = ({ isLoggedIn, phoneNumber, address }: Props) => {
+  const products = useAppSelector((state) => state.cart.products);
+  const total = useAppSelector(selectTotal);
+  const dispatch = useAppDispatch();
   const { push } = useRouter();
 
-  const formik = useFormik({
+  const formik = useFormik<CheckoutValues>({
     initialValues: { phoneNumber, address },
     validationSchema: checkoutSchema,
     onSubmit: async (values) => {
       try {
         // Prices are not sent: the server takes them from the database
-        const res = await axios.post("/api/orders", {
+        const res = await axios.post<Order>("/api/orders", {
           ...values,
           items: products.map((item) => ({
             productId: item.productId,
@@ -44,10 +47,10 @@ const Cart = ({ isLoggedIn, phoneNumber, address }) => {
     },
   });
 
-  const changeQuantity = (item, step) =>
+  const changeQuantity = (item: CartItem, step: number) =>
     dispatch(setQuantity({ key: item.key, quantity: item.quantity + step }));
 
-  const fieldProps = (name) => ({
+  const fieldProps = (name: keyof CheckoutValues) => ({
     ...formik.getFieldProps(name),
     errorMessage: formik.errors[name],
     touched: formik.touched[name],

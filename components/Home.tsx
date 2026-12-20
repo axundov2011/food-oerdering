@@ -5,8 +5,11 @@ import Customers from '@/components/Customers'
 import Reservasion from '@/components/Reservasion'
 import MenuWrappers from '@/components/products/meniwrapper'
 import React from 'react'
+import type { Category, Product } from '@/types'
 
-const Home = ({ categoryList, productList }) => {
+type Props = { categoryList: Category[]; productList: Product[] };
+
+const Home = ({ categoryList, productList }: Props) => {
   return (
     <>
       <Carusel/>

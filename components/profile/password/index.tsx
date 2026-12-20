@@ -4,14 +4,14 @@ import React from 'react'
 import Title from '../../ui/Title'
 import Input from '../../form/Input'
 import styles from './index.module.scss'
-import { useFormik } from 'formik'
-import { newPasswordSchema } from '@/schema/newPassword'
+import { useFormik, type FormikHelpers } from 'formik'
+import { newPasswordSchema, type NewPasswordValues } from '@/schema/newPassword'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 import { getErrorMessage } from '@/util/getErrorMessage'
 
 const Password = () => {
-    const onSubmit = async (values, actions) => {
+    const onSubmit = async (values: NewPasswordValues, actions: FormikHelpers<NewPasswordValues>) => {
         try {
           await axios.put("/api/users/password", values);
           actions.resetForm();
@@ -21,7 +21,7 @@ const Password = () => {
         }
       };
     const { values, errors, touched, handleSubmit, handleChange, handleBlur } =
-       useFormik({
+       useFormik<NewPasswordValues>({
       initialValues: {
         currentPassword: "",
         password: "",
@@ -32,7 +32,7 @@ const Password = () => {
     });
     const inputs = [
         {
-          id: 0,
+          id: "0",
           name: "currentPassword",
           type: "password",
           placeholder: "Your Current Password",
@@ -41,7 +41,7 @@ const Password = () => {
           touched: touched.currentPassword,
         },
         {
-          id: 1,
+          id: "1",
           name: "password",
           type: "password",
           placeholder: "Your New Password",
@@ -50,7 +50,7 @@ const Password = () => {
           touched: touched.password,
         },
         {
-          id: 2,
+          id: "2",
           name: "confirmPassword",
           type: "password",
           placeholder: "Your New Password Again",

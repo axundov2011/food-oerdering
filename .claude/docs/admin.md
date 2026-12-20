@@ -29,7 +29,7 @@ Yalnız `title`. Məhsullar kateqoriyanı adla saxlayır, ona görə kateqoriyan
 
 ## Footer
 
-Bazada tək sənəd. `PUT` `upsert` edir: ilk yadda saxlamada yaradılır. Sənəd yoxdursa sayt `Footer.jsx`-dəki standart mətni göstərir. `socialMedia: [{ icon, link }]`, `icon` Font Awesome adıdır (`SOCIAL_ICONS`).
+Bazada tək sənəd. `PUT` `upsert` edir: ilk yadda saxlamada yaradılır. Sənəd yoxdursa sayt `Footer.tsx`-dəki standart mətni göstərir. `socialMedia: [{ icon, link }]`, `icon` Font Awesome adıdır (`SOCIAL_ICONS`).
 
 ## Rezervasiya
 

@@ -4,7 +4,7 @@ import { useFormik } from "formik";
 import styles from "./register.module.scss";
 import Title from "@/components/ui/Title";
 import Input from "@/components/form/Input";
-import { registerSchema } from "@/schema/register";
+import { registerSchema, type RegisterValues } from "@/schema/register";
 import Link from "next/link";
 import axios from "axios";
 import { toast } from "react-toastify";
@@ -13,7 +13,7 @@ import { getErrorMessage } from "@/util/getErrorMessage";
 
 const Register = () => {
   const {push} = useRouter();
-  const onSubmit = async (values) => {
+  const onSubmit = async (values: RegisterValues) => {
    try {
     await axios.post("/api/users/register",values);
     toast.success("User created successfully");
@@ -25,7 +25,7 @@ const Register = () => {
   
 
   const { values, errors, touched, handleSubmit, handleChange, handleBlur } =
-    useFormik({
+    useFormik<RegisterValues>({
       initialValues: {
         fullName: "",
         email: "",
@@ -38,7 +38,7 @@ const Register = () => {
 
     const inputs = [
       {
-        id: 1,
+        id: "1",
         name: "fullName",
         type: "text",
         placeholder: "Your Full Name",
@@ -47,7 +47,7 @@ const Register = () => {
         touched: touched.fullName,
       },
       {
-        id: 2,
+        id: "2",
         name: "email",
         type: "email",
         placeholder: "Your email address",
@@ -57,7 +57,7 @@ const Register = () => {
       },
      
       {
-        id: 3,
+        id: "3",
         name: "password",
         type: "password",
         placeholder: "Your Password",
@@ -66,7 +66,7 @@ const Register = () => {
         touched: touched.password,
       },
       {
-        id: 4,
+        id: "4",
         name: "confirmPassword",
         type: "password",
         placeholder: "Your Password Again",

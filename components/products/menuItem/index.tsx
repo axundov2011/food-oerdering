@@ -5,13 +5,14 @@ import Link from "next/link";
 import React from "react";
 import styles from "./index.module.scss";
 import { RiShoppingCart2Fill } from "react-icons/ri";
-import { useDispatch } from "react-redux";
+import { useAppDispatch } from "@/redux/hooks";
 import { toast } from "react-toastify";
 import { addProduct } from "@/redux/cartSlice";
 import { formatPrice } from "@/util/constants";
+import type { Product } from "@/types";
 
-const MenuItem = ({ product }) => {
-  const dispatch = useDispatch();
+const MenuItem = ({ product }: { product: Product }) => {
+  const dispatch = useAppDispatch();
   const { _id, title, desc, img, category, prices } = product;
 
   // Quick add: smallest size, no extras

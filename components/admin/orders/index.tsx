@@ -7,20 +7,21 @@ import Title from "@/components/ui/Title";
 import styles from "@/components/profile/order/index.module.scss";
 import { ORDER_STATUSES, formatPrice } from "@/util/constants";
 import { getErrorMessage } from "@/util/getErrorMessage";
+import type { Order } from "@/types";
 
 const Orders = () => {
-  const [orders, setOrders] = useState([]);
+  const [orders, setOrders] = useState<Order[]>([]);
 
   useEffect(() => {
     axios
-      .get("/api/orders?all=1")
+      .get<Order[]>("/api/orders?all=1")
       .then((res) => setOrders(res.data))
       .catch((err) => toast.error(getErrorMessage(err)));
   }, []);
 
-  const nextStage = async (order) => {
+  const nextStage = async (order: Order) => {
     try {
-      const res = await axios.put(`/api/orders/${order._id}`, { status: order.status });
+      const res = await axios.put<Order>(`/api/orders/${order._id}`, { status: order.status });
       setOrders((prev) => prev.map((item) => (item._id === order._id ? res.data : item)));
     } catch (err) {
       toast.error(getErrorMessage(err));

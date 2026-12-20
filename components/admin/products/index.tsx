@@ -8,18 +8,19 @@ import Title from '@/components/ui/Title'
 import styles from './index.module.scss'
 import { formatPrice } from '@/util/constants'
 import { getErrorMessage } from '@/util/getErrorMessage'
+import type { Product } from '@/types'
 
 const Poruducts = () => {
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState<Product[]>([]);
 
   useEffect(() => {
     axios
-      .get("/api/products")
+      .get<Product[]>("/api/products")
       .then((res) => setProducts(res.data))
       .catch((err) => toast.error(getErrorMessage(err)));
   }, []);
 
-  const handleDelete = async (id) => {
+  const handleDelete = async (id: string) => {
     if (!confirm("Are you sure you want to delete this product?")) return;
     try {
       await axios.delete(`/api/products/${id}`);

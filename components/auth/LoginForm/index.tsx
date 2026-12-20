@@ -5,20 +5,22 @@ import styles from "./login.module.scss";
 import Title from "@/components/ui/Title";
 import Input from "@/components/form/Input";
 import Link from "next/link";
-import { loginSchema } from "@/schema/login";
+import { loginSchema, type LoginValues } from "@/schema/login";
 import { getSession, signIn } from "next-auth/react";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 
 // Errors that NextAuth puts in the address after a failed GitHub/Google login
-const OAUTH_ERRORS = {
+const OAUTH_ERRORS: Record<string, string | undefined> = {
   OAuthAccountNotLinked: "This email is already registered. Log in the way you did before.",
   EmailRequired: "Your account has no email address that we can read.",
 };
 
+type Props = { from: string | null; error: string | null };
+
 // from and error come from the address, read by the server page.
-const Login = ({ from, error }) => {
+const Login = ({ from, error }: Props) => {
   const router = useRouter();
 
   useEffect(() => {
@@ -29,20 +31,24 @@ const Login = ({ from, error }) => {
     }
   }, [error]);
 
-  const onSubmit = async ({ email, password }) => {
+  const onSubmit = async ({ email, password }: LoginValues) => {
     const res = await signIn("credentials", { redirect: false, email, password });
     if (!res?.ok || res.error) {
       toast.error(res?.error || "Login failed. Please try again.");
       return;
     }
     const session = await getSession();
+    if (!session) {
+      toast.error("Login failed. Please try again.");
+      return;
+    }
     router.push(from === "cart" ? "/cart" : `/profile/${session.user.id}`);
     // Pages rendered before the login must be rendered again for the new user
     router.refresh();
   };
 
   const { values, errors, touched, handleSubmit, handleChange, handleBlur } =
-    useFormik({
+    useFormik<LoginValues>({
       initialValues: {
         email: "",
         password: "",
@@ -53,7 +59,7 @@ const Login = ({ from, error }) => {
 
   const inputs = [
     {
-      id: 1,
+      id: "1",
       name: "email",
       type: "email",
       placeholder: "Your email address",
@@ -62,7 +68,7 @@ const Login = ({ from, error }) => {
       touched: touched.email,
     },
     {
-      id: 2,
+      id: "2",
       name: "password",
       type: "password",
       placeholder: "Your password",

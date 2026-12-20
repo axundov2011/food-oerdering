@@ -9,13 +9,13 @@ import { GiHamburgerMenu, GiCancel } from "react-icons/gi";
 import { usePathname } from "next/navigation";
 import Search from "../../ui/Search";
 import Link from "next/link";
-import { useSelector } from "react-redux";
+import { useAppSelector } from "@/redux/hooks";
 
 const Header = () => {
   const [isSearchModal, setIsSearchModal] = useState(false);
   const [isMenuModal, setIsMenuModal] = useState(false);
   const pathname = usePathname();
-  const cart = useSelector((state) => state.cart);
+  const cart = useAppSelector((state) => state.cart);
 
   return (
     <div

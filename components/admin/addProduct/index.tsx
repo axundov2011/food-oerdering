@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, type ChangeEvent } from "react";
 import OutsideClickHandler from "react-outside-click-handler";
 import { GiCancel } from "react-icons/gi";
 import { useFormik } from "formik";
@@ -8,24 +8,30 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import styles from "./index.module.scss";
 import Title from "@/components/ui/Title";
-import { productSchema } from "@/schema/product";
+import { productSchema, type ProductValues } from "@/schema/product";
 import { SIZES } from "@/util/constants";
 import { shrinkImage } from "@/util/shrinkImage";
 import { getErrorMessage } from "@/util/getErrorMessage";
+import type { Category } from "@/types";
 
-const AddProduct = ({ setAddPorductModal, onCreated }) => {
-  const [categories, setCategories] = useState([]);
+type Props = { setAddPorductModal: (isOpen: boolean) => void; onCreated: () => void };
+
+// An empty number field holds "", not a number
+type FormValues = Omit<ProductValues, "prices"> & { prices: (number | "")[] };
+
+const AddProduct = ({ setAddPorductModal, onCreated }: Props) => {
+  const [categories, setCategories] = useState<Category[]>([]);
   const [extra, setExtra] = useState({ text: "", price: "" });
   const close = () => setAddPorductModal(false);
 
   useEffect(() => {
     axios
-      .get("/api/categories")
+      .get<Category[]>("/api/categories")
       .then((res) => setCategories(res.data))
       .catch((err) => toast.error(getErrorMessage(err)));
   }, []);
 
-  const formik = useFormik({
+  const formik = useFormik<FormValues>({
     initialValues: {
       img: "",
       title: "",
@@ -48,8 +54,8 @@ const AddProduct = ({ setAddPorductModal, onCreated }) => {
   });
   const { values, errors, touched, setFieldValue, getFieldProps } = formik;
 
-  const handleImage = async (e) => {
-    const file = e.target.files[0];
+  const handleImage = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
     if (!file) return;
     try {
       setFieldValue("img", await shrinkImage(file));
@@ -70,10 +76,10 @@ const AddProduct = ({ setAddPorductModal, onCreated }) => {
     setExtra({ text: "", price: "" });
   };
 
-  const removeExtra = (index) =>
+  const removeExtra = (index: number) =>
     setFieldValue("extraOptions", values.extraOptions.filter((_, i) => i !== index));
 
-  const showError = (name) => {
+  const showError = (name: Exclude<keyof FormValues, "extraOptions">) => {
     if (!touched[name] || !errors[name]) return null;
     const message = [errors[name]].flat().find(Boolean);
     return <p className="text-danger text-xs">{message}</p>;

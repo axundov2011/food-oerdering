@@ -3,11 +3,11 @@
 import React from "react";
 import Title from "./ui/Title";
 import CustomersItem from "./customers/CustomersItem";
-import Slider from "react-slick";
+import Slider, { type CustomArrowProps, type Settings } from "react-slick";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 
 const Customers = () => {
-  function NextBtn({ onClick }) {
+  function NextBtn({ onClick }: CustomArrowProps) {
     return (
       <button   className="absolute -bottom-12 left-1/2 bg-primary flex items-center justify-center w-10 h-10 rounded-full text-white"
       onClick={onClick}>
@@ -16,16 +16,15 @@ const Customers = () => {
     );
   }
 
-  function PrevBtn({ onClick }) {
+  function PrevBtn({ onClick }: CustomArrowProps) {
     return (
       <button className="absolute -bottom-12 right-1/2 bg-primary flex items-center justify-center w-10 h-10 rounded-full text-white mr-2" onClick={onClick}>
         <IoIosArrowBack />
       </button>
     );
   }
-  const settings = {
+  const settings: Settings = {
     dots: false,
-    arrows: false,
     infinite: true,
     speed: 500,
     slidesToShow: 2,

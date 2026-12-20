@@ -6,24 +6,25 @@ import ProductImage from "@/components/products/ProductImage";
 import React, { useState } from "react";
 import styles from "./index.module.scss";
 import { addProduct } from "@/redux/cartSlice";
-import { useDispatch } from "react-redux";
+import { useAppDispatch } from "@/redux/hooks";
 import { toast } from "react-toastify";
 import { SIZES, formatPrice } from "@/util/constants";
+import type { ExtraOption, Product } from "@/types";
 
 const SIZE_PIXELS = [32, 48, 64];
 
-const ProductDetail = ({ product }) => {
+const ProductDetail = ({ product }: { product: Product }) => {
   const { _id, title, desc, img, category, extraOptions } = product;
   // Older records can hold more prices than there are sizes
   const prices = product.prices.slice(0, SIZES.length);
   const [size, setSize] = useState(0);
-  const [extras, setExtras] = useState([]);
-  const dispatch = useDispatch();
+  const [extras, setExtras] = useState<ExtraOption[]>([]);
+  const dispatch = useAppDispatch();
 
   // Calculated on every render, so it can never drift from the selection
   const price = extras.reduce((sum, extra) => sum + extra.price, prices[size]);
 
-  const toggleExtra = (checked, extra) =>
+  const toggleExtra = (checked: boolean, extra: ExtraOption) =>
     setExtras((prev) =>
       checked ? [...prev, extra] : prev.filter((item) => item._id !== extra._id)
     );

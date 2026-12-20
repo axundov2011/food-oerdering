@@ -4,16 +4,19 @@ import React from 'react'
 import Title from '../../ui/Title'
 import Input from '../../form/Input'
 import styles from './index.module.scss'
-import { profileSchema } from '@/schema/profile'
-import { useFormik } from 'formik'
+import { profileSchema, type ProfileValues } from '@/schema/profile'
+import { useFormik, type FormikHelpers } from 'formik'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 import { getErrorMessage } from '@/util/getErrorMessage'
+import type { User } from '@/types'
 
-const Account = ({ user, onUpdate }) => {
-    const onSubmit = async (values, actions) => {
+type Props = { user: User; onUpdate: (user: User) => void };
+
+const Account = ({ user, onUpdate }: Props) => {
+    const onSubmit = async (values: ProfileValues, actions: FormikHelpers<ProfileValues>) => {
         try {
-          const res = await axios.put(`/api/users/${user._id}`, values);
+          const res = await axios.put<User>(`/api/users/${user._id}`, values);
           // Saved values become the new starting point of the form
           actions.resetForm({ values });
           onUpdate(res.data);
@@ -24,7 +27,7 @@ const Account = ({ user, onUpdate }) => {
       };
 
     const { values, errors, touched, handleSubmit, handleChange, handleBlur } =
-       useFormik({
+       useFormik<ProfileValues>({
       initialValues: {
         fullName: user?.fullName || "",
         phoneNumber: user?.phoneNumber || "",
@@ -38,7 +41,7 @@ const Account = ({ user, onUpdate }) => {
     });
     const inputs = [
         {
-          id: 1,
+          id: "1",
           name: "fullName",
           type: "text",
           placeholder: "Your Full Name",
@@ -47,7 +50,7 @@ const Account = ({ user, onUpdate }) => {
           touched: touched.fullName,
         },
         {
-          id: 2,
+          id: "2",
           name: "phoneNumber",
           type: "tel",
           placeholder: "Your Phone Number",
@@ -56,7 +59,7 @@ const Account = ({ user, onUpdate }) => {
           touched: touched.phoneNumber,
         },
         {
-          id: 3,
+          id: "3",
           name: "email",
           type: "email",
           placeholder: "Your Email Address",
@@ -65,7 +68,7 @@ const Account = ({ user, onUpdate }) => {
           touched: touched.email,
         },
         {
-          id: 4,
+          id: "4",
           name: "address",
           type: "text",
           placeholder: "Your Address",
@@ -74,7 +77,7 @@ const Account = ({ user, onUpdate }) => {
           touched: touched.address,
         },
         {
-          id: 5,
+          id: "5",
           name: "job",
           type: "text",
           placeholder: "Your Job",
@@ -83,7 +86,7 @@ const Account = ({ user, onUpdate }) => {
           touched: touched.job,
         },
         {
-          id: 6,
+          id: "6",
           name: "bio",
           type: "text",
           placeholder: "Your Bio",

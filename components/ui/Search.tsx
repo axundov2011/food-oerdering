@@ -9,18 +9,21 @@ import axios from "axios";
 import { GiCancel } from "react-icons/gi";
 import { formatPrice } from "@/util/constants";
 import { getErrorMessage } from "@/util/getErrorMessage";
+import type { Product } from "@/types";
 
 const MAX_RESULTS = 5;
 
-const Search = ({ setIsSearchModal }) => {
-  const [products, setProducts] = useState(null);
+type Props = { setIsSearchModal: (isOpen: boolean) => void };
+
+const Search = ({ setIsSearchModal }: Props) => {
+  const [products, setProducts] = useState<Product[] | null>(null);
   const [error, setError] = useState("");
   const [text, setText] = useState("");
   const close = () => setIsSearchModal(false);
 
   useEffect(() => {
     axios
-      .get("/api/products")
+      .get<Product[]>("/api/products")
       .then((res) => setProducts(res.data))
       .catch((err) => setError(getErrorMessage(err)));
   }, []);

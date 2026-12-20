@@ -7,14 +7,15 @@ import styles from './index.module.scss'
 import Title from '@/components/ui/Title'
 import { ORDER_STATUSES, formatPrice } from '@/util/constants'
 import { getErrorMessage } from '@/util/getErrorMessage'
+import type { Order as OrderData } from '@/types'
 
 const Order = () => {
-  const [orders, setOrders] = useState(null);
+  const [orders, setOrders] = useState<OrderData[] | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
     axios
-      .get("/api/orders")
+      .get<OrderData[]>("/api/orders")
       .then((res) => setOrders(res.data))
       .catch((err) => setError(getErrorMessage(err)));
   }, []);
@@ -25,7 +26,7 @@ const Order = () => {
       {error && <p className="text-danger">{error}</p>}
       {!error && !orders && <p>Loading...</p>}
       {orders?.length === 0 && <p>You have no orders yet.</p>}
-      {orders?.length > 0 && (
+      {orders && orders.length > 0 && (
         <table>
           <thead>
             <tr>

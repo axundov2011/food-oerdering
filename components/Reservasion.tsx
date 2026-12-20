@@ -3,15 +3,18 @@
 import React from "react";
 import Input from "./form/Input";
 import Title from "./ui/Title";
-import { useFormik } from "formik";
+import { useFormik, type FormikHelpers } from "formik";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { getErrorMessage } from "@/util/getErrorMessage";
-import { reservationSchema } from "@/schema/reservationSchema";
+import { reservationSchema, type ReservationValues } from "@/schema/reservationSchema";
+
+// An empty number field holds "", not a number
+type FormValues = Omit<ReservationValues, "persons"> & { persons: number | "" };
 
 const Reservasion = () => {
 
-  const onSubmit = async (values, actions) => {
+  const onSubmit = async (values: FormValues, actions: FormikHelpers<FormValues>) => {
     try {
       await axios.post("/api/reservations", values);
       toast.success("Your table is booked!");
@@ -22,7 +25,7 @@ const Reservasion = () => {
   };
 
   const { values, errors, touched, isSubmitting, handleSubmit, handleChange, handleBlur } =
-    useFormik({
+    useFormik<FormValues>({
       initialValues: {
         fullName: "",
         phoneNumber: "",
@@ -36,7 +39,7 @@ const Reservasion = () => {
 
   const inputs = [
     {
-      id: 1,
+      id: "1",
       name: "fullName",
       type: "text",
       placeholder: "Your Full Name",
@@ -45,7 +48,7 @@ const Reservasion = () => {
       touched: touched.fullName,
     },
     {
-      id: 2,
+      id: "2",
       name: "phoneNumber",
       type: "tel",
       placeholder: "Your Phone Number",
@@ -54,7 +57,7 @@ const Reservasion = () => {
       touched: touched.phoneNumber,
     },
     {
-      id: 3,
+      id: "3",
       name: "email",
       type: "email",
       placeholder: "Your email address",
@@ -63,7 +66,7 @@ const Reservasion = () => {
       touched: touched.email,
     },
     {
-      id: 4,
+      id: "4",
       name: "persons",
       type: "number",
       placeholder: "How many persons",
@@ -72,7 +75,7 @@ const Reservasion = () => {
       touched: touched.persons,
     },
     {
-      id: 5,
+      id: "5",
       name: "date",
       type: "datetime-local",
       placeholder: "Date and time",

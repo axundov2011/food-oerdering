@@ -6,13 +6,14 @@ import { toast } from "react-toastify";
 import Title from "@/components/ui/Title";
 import styles from "@/components/profile/order/index.module.scss";
 import { getErrorMessage } from "@/util/getErrorMessage";
+import type { Reservation } from "@/types";
 
 const Reservations = () => {
-  const [reservations, setReservations] = useState([]);
+  const [reservations, setReservations] = useState<Reservation[]>([]);
 
   useEffect(() => {
     axios
-      .get("/api/reservations")
+      .get<Reservation[]>("/api/reservations")
       .then((res) => setReservations(res.data))
       .catch((err) => toast.error(getErrorMessage(err)));
   }, []);

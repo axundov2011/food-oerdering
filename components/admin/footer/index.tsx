@@ -8,11 +8,17 @@ import Title from "@/components/ui/Title";
 import { useFormik } from "formik";
 import axios from "axios";
 import { toast } from "react-toastify";
-import { footerSchema } from "@/schema/footer";
+import { footerSchema, type FooterValues } from "@/schema/footer";
 import { SOCIAL_ICONS } from "@/util/constants";
 import { getErrorMessage } from "@/util/getErrorMessage";
 
-const FIELDS = [
+type TextField = {
+  name: Exclude<keyof FooterValues, "socialMedia">;
+  type: string;
+  placeholder: string;
+};
+
+const FIELDS: TextField[] = [
   { name: "location", type: "text", placeholder: "Your Location" },
   { name: "email", type: "email", placeholder: "Your Email" },
   { name: "phoneNumber", type: "tel", placeholder: "Your Phone number" },
@@ -21,7 +27,7 @@ const FIELDS = [
   { name: "time", type: "text", placeholder: "Hours, e.g. 10:00 - 22:00" },
 ];
 
-const EMPTY = {
+const EMPTY: FooterValues = {
   location: "",
   email: "",
   phoneNumber: "",
@@ -38,13 +44,13 @@ const Footer = () => {
 
   useEffect(() => {
     axios
-      .get("/api/footer")
+      .get<FooterValues | null>("/api/footer")
       .then((res) => res.data && setInitialValues({ ...EMPTY, ...res.data }))
       .catch((err) => toast.error(getErrorMessage(err)));
   }, []);
 
   const { values, errors, touched, handleSubmit, handleChange, handleBlur, setFieldValue } =
-    useFormik({
+    useFormik<FooterValues>({
       initialValues,
       enableReinitialize: true,
       validationSchema: footerSchema,
@@ -59,8 +65,10 @@ const Footer = () => {
     });
 
   const addIcon = () => {
-    const icon = iconName.trim().toLowerCase();
-    if (!SOCIAL_ICONS.includes(icon)) {
+    const typed = iconName.trim().toLowerCase();
+    // find() returns one of the known names, so its type is exact too
+    const icon = SOCIAL_ICONS.find((name) => name === typed);
+    if (!icon) {
       toast.error(`Icon must be one of: ${SOCIAL_ICONS.join(", ")}`);
       return;
     }
@@ -73,7 +81,7 @@ const Footer = () => {
     setLink("https://");
   };
 
-  const deleteIcon = (index) =>
+  const deleteIcon = (index: number) =>
     setFieldValue("socialMedia", values.socialMedia.filter((_, i) => i !== index));
 
   return (

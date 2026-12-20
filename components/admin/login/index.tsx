@@ -1,19 +1,19 @@
 "use client";
 
-import { useFormik } from "formik";
+import { useFormik, type FormikHelpers } from "formik";
 import styles from "./index.module.scss";
 import Title from "@/components/ui/Title";
 import Input from "@/components/form/Input";
 import Link from "next/link";
-import { adminSchema } from "@/schema/admin";
+import { adminSchema, type AdminLoginValues } from "@/schema/admin";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
-import axios from "axios";
+import axios, { isAxiosError } from "axios";
 
 const Login = () => {
 
   const router = useRouter();
-  const onSubmit = async (values, actions) => {
+  const onSubmit = async (values: AdminLoginValues, actions: FormikHelpers<AdminLoginValues>) => {
     try {
       const res = await axios.post("/api/admin", values);
       
@@ -25,13 +25,16 @@ const Login = () => {
         router.refresh();
       }
     } catch (error) {
-      toast.error(error?.response?.data?.message || "An unexpected error occurred.");
+      const message = isAxiosError<{ message?: string }>(error)
+        ? error.response?.data?.message
+        : undefined;
+      toast.error(message || "An unexpected error occurred.");
     }
   };
   
 
   const { values, errors, touched, handleSubmit, handleChange, handleBlur } =
-    useFormik({
+    useFormik<AdminLoginValues>({
       initialValues: {
         username: "",
         password: "",
@@ -42,7 +45,7 @@ const Login = () => {
 
   const inputs = [
     {
-      id: 1,
+      id: "1",
       name: "username",
       type: "text",
       placeholder: "Your userName",
@@ -51,7 +54,7 @@ const Login = () => {
       touched: touched.username,
     },
     {
-      id: 2,
+      id: "2",
       name: "password",
       type: "password",
       placeholder: "Your password",
