@@ -43,7 +43,7 @@ Bu fayl Claude Code üçündür. `APP_ROUTER_PLAN.md`-in davamıdır (mərhələ
 - [x] 13. Quraşdırma
 - [x] 14. Ümumi tiplər, `schema/`, sadə `util/` faylları
 - [x] 15. `models/`, `dbConnect` və seed
-- [ ] 16. `redux/`, giriş sistemi və `pages/api/`
+- [x] 16. `redux/`, giriş sistemi və `pages/api/`
 - [ ] 17. `components/`
 - [ ] 18. `app/`, `layout/` və yekun sərtləşdirmə
 

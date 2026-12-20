@@ -1,5 +1,5 @@
 import Order from "@/models/Order";
-import { apiHandler, HttpError } from "@/util/apiHandler";
+import { apiHandler, getId, HttpError } from "@/util/apiHandler";
 import { requireAdmin } from "@/util/auth";
 import { ORDER_STATUSES } from "@/util/constants";
 
@@ -13,7 +13,7 @@ export default apiHandler({
       throw new HttpError(400, "This order has no next stage.");
     }
     const order = await Order.findOneAndUpdate(
-      { _id: req.query.id, status },
+      { _id: getId(req), status },
       { $inc: { status: 1 } },
       { new: true }
     );

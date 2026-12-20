@@ -6,12 +6,12 @@ import { apiHandler, HttpError, validate } from "@/util/apiHandler";
 import { requireAdmin, requireUser } from "@/util/auth";
 import { SIZES } from "@/util/constants";
 
-const roundPrice = (value) => Math.round(value * 100) / 100;
+const roundPrice = (value: number) => Math.round(value * 100) / 100;
 
 export default apiHandler({
   // Own orders, or all of them for the admin panel with ?all=1
   async GET(req, res) {
-    let filter = {};
+    let filter: { user?: string } = {};
     if (req.query.all) requireAdmin(req);
     else filter = { user: await requireUser(req, res) };
     res.status(200).json(await Order.find(filter).sort({ createdAt: -1 }));
@@ -31,7 +31,7 @@ export default apiHandler({
     const orderItems = items.map((item) => {
       const product = products.find((p) => p._id.toString() === item.productId);
       const basePrice = product?.prices[item.size];
-      if (basePrice === undefined) {
+      if (!product || basePrice === undefined) {
         throw new HttpError(400, "A product in your cart is no longer available.");
       }
       const extras = [...new Set(item.extras)].map((id) => {
@@ -46,7 +46,8 @@ export default apiHandler({
         title: product.title,
         size: SIZES[item.size],
         extras: extras.map((extra) => extra.text),
-        price: roundPrice(extras.reduce((sum, e) => sum + e.price, basePrice)),
+        // A missing price gives NaN, and then the order is refused, not sold for free
+        price: roundPrice(extras.reduce((sum, e) => sum + Number(e.price), basePrice)),
         quantity: item.quantity,
       };
     });

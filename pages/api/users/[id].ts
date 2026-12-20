@@ -1,10 +1,11 @@
+import type { NextApiRequest, NextApiResponse } from "next";
 import User from "@/models/User";
 import { profileSchema } from "@/schema/profile";
 import { apiHandler, HttpError, validate } from "@/util/apiHandler";
 import { requireUser } from "@/util/auth";
 
 // Users can only reach their own record.
-const requireSelf = async (req, res) => {
+const requireSelf = async (req: NextApiRequest, res: NextApiResponse) => {
   const userId = await requireUser(req, res);
   if (userId !== req.query.id) throw new HttpError(403, "Not allowed.");
   return userId;

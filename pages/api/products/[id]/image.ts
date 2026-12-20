@@ -1,10 +1,10 @@
 import Product from "@/models/Product";
-import { apiHandler, HttpError } from "@/util/apiHandler";
+import { apiHandler, getId, HttpError } from "@/util/apiHandler";
 
 // Serves a picture that was uploaded in the admin panel.
 export default apiHandler({
   async GET(req, res) {
-    const product = await Product.findById(req.query.id).select("img");
+    const product = await Product.findById(getId(req)).select("img");
     const match = product?.img.match(/^data:(image\/(?:png|jpeg|webp));base64,(.+)$/);
     if (!match) throw new HttpError(404, "Image not found.");
 

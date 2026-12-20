@@ -2,7 +2,7 @@
 
 ## Səbət (brauzer)
 
-`redux/cartSlice.js`, `state.cart.products` içində hər sətir:
+`redux/cartSlice.ts`, `state.cart.products` içində hər sətir:
 `{ key, productId, title, img, category, size, extras, price, quantity }`
 
 - `size` indeksdir: 0, 1, 2 → `SIZES` (`Small`, `Medium`, `Large`).
@@ -10,7 +10,7 @@
 - `key` = məhsul + ölçü + əlavələrin id-ləri. Eyni məhsul başqa ölçü və ya əlavə ilə ayrıca sətirdir.
 - `quantity` ən çox `MAX_QUANTITY` (50). `setQuantity` 0 olanda sətir silinir.
 - Əməliyyatlar: `addProduct`, `setQuantity`, `restore`, `reset`. Cəm: `selectTotal`.
-- `redux/persistCart.js` səbəti `localStorage`-ın `cart` açarında saxlayır. Server və brauzer HTML-i eyni olsun deyə yalnız ilk render-dən sonra yüklənir (`providers.jsx`).
+- `redux/persistCart.ts` səbəti `localStorage`-ın `cart` açarında saxlayır. Server və brauzer HTML-i eyni olsun deyə yalnız ilk render-dən sonra yüklənir (`providers.jsx`).
 
 Səbətdəki `price` yalnız göstərmək üçündür. Sifarişdə nəzərə alınmır.
 

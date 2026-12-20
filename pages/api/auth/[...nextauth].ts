@@ -1,4 +1,4 @@
-import NextAuth from "next-auth";
+import NextAuth, { type NextAuthOptions } from "next-auth";
 import GithubProvider from "next-auth/providers/github";
 import GoogleProvider from "next-auth/providers/google";
 import CredentialsProvider from "next-auth/providers/credentials";
@@ -8,10 +8,10 @@ import bcrypt from "bcryptjs";
 
 const LOGIN_PAGE = "/auth/login/login";
 
-const providers = [
+const providers: NextAuthOptions["providers"] = [
   GithubProvider({
-    clientId: process.env.GITHUB_ID,
-    clientSecret: process.env.GITHUB_SECRET,
+    clientId: process.env.GITHUB_ID ?? "",
+    clientSecret: process.env.GITHUB_SECRET ?? "",
   }),
   CredentialsProvider({
     name: "Credentials",
@@ -27,9 +27,9 @@ const providers = [
 
       const isMatch =
         user?.password &&
-        (await bcrypt.compare(String(credentials.password ?? ""), user.password));
+        (await bcrypt.compare(String(credentials?.password ?? ""), user.password));
       // One message for both cases, so that nobody can probe which emails exist.
-      if (!isMatch) throw new Error("Wrong email or password.");
+      if (!user || !isMatch) throw new Error("Wrong email or password.");
 
       return { id: user._id.toString(), name: user.fullName, email: user.email };
     },
@@ -45,13 +45,14 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
   );
 }
 
-export const authOptions = {
+export const authOptions: NextAuthOptions = {
   providers,
   pages: { signIn: LOGIN_PAGE, error: LOGIN_PAGE },
   secret: process.env.NEXTAUTH_SECRET,
   callbacks: {
     // GitHub/Google users get a record in our database on their first login.
     async signIn({ user, account }) {
+      if (!account) return false;
       if (account.provider === "credentials") return true;
 
       await dbConnect();

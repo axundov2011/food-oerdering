@@ -10,7 +10,7 @@
 | `models/` | server | Mongoose modelləri: User, Product, Category, Order, Reservation, Footer |
 | `schema/` | hər ikisi | Yup sxemləri. Həm formalar, həm API eyni sxemi işlədir |
 | `types/` | yalnız kod yazanda | Brauzerə çatan məlumatın tipləri (`Product`, `Order`...). Forma tipləri `schema/`-dadır |
-| `redux/` | brauzer | Səbət (`cartSlice`) və `localStorage` sinxronu (`persistCart`) |
+| `redux/` | brauzer | Səbət (`cartSlice`) və `localStorage` sinxronu (`persistCart`), tipli hook-lar (`hooks`) |
 | `util/` | çoxu server | Aşağıdakı cədvələ bax |
 | `layout/Layout.js` | | Header + səhifə + Footer |
 | `scripts/seed.ts` | Node | Nümunə məhsullar |
@@ -22,7 +22,7 @@
 | Fayl | Harada işlədilir |
 |---|---|
 | `dbConnect` | server: Mongo bağlantısı, `global`-da keşlənir |
-| `apiHandler` | server: `apiHandler`, `HttpError`, `validate`, `toJSON` |
+| `apiHandler` | server: `apiHandler`, `HttpError`, `validate`, `getId`, `toJSON` |
 | `auth` | `pages/api` üçün: `requireUser`, `requireAdmin`, `getUserId`, `safeEqual` |
 | `authServer` | `app/` server səhifələri üçün: `getCurrentUserId`, `isAdminRequest` |
 | `pageData` | server: `getMenuProps()` menyu üçün kateqoriya və məhsullar |

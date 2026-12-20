@@ -1,7 +1,8 @@
-import { serialize } from "cookie";
+import type { NextApiRequest, NextApiResponse } from "next";
+import { serialize, type SerializeOptions } from "cookie";
 import { safeEqual } from "@/util/auth";
 
-const cookieOptions = {
+const cookieOptions: SerializeOptions = {
   httpOnly: true, // not readable by JavaScript
   secure: process.env.NODE_ENV === "production",
   sameSite: "strict",
@@ -9,7 +10,7 @@ const cookieOptions = {
 };
 
 // POST: log in, PUT: log out. Credentials live in .env, so no database here.
-export default function handler(req, res) {
+export default function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method === "POST") {
     const { username, password } = req.body ?? {};
     const userOk = safeEqual(username, process.env.ADMIN_USERNAME);

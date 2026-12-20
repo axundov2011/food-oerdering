@@ -6,7 +6,7 @@ Layihədə **iki ayrı sistem** var. Admin bazada saxlanmır və heç bir istifa
 |---|---|---|
 | Harada saxlanır | MongoDB, `users` | `.env`: `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_TOKEN` |
 | Giriş səhifəsi | `/auth/login/login` | `/admin` |
-| Girişi yoxlayan | NextAuth (`pages/api/auth/[...nextauth].js`) | `POST /api/admin` |
+| Girişi yoxlayan | NextAuth (`pages/api/auth/[...nextauth].ts`) | `POST /api/admin` |
 | Brauzerdə | NextAuth JWT sessiyası | `token` cookie: httpOnly, sameSite strict, 1 saat |
 | Çıxış | `signOut()` | `PUT /api/admin` (cookie silinir) |
 
@@ -17,7 +17,7 @@ Layihədə **iki ayrı sistem** var. Admin bazada saxlanmır və heç bir istifa
 - **Credentials:** email + şifrə, `bcrypt.compare`. Səhv email və səhv şifrə eyni mesajı verir.
 - **GitHub**, `GOOGLE_CLIENT_ID` və `GOOGLE_CLIENT_SECRET` varsa **Google**.
 - `signIn` callback: GitHub/Google istifadəçisi ilk dəfə girəndə `users`-də yazı yaradılır (`provider`, `providerAccountId`). Həmin email artıq varsa, hesablar birləşdirilmir: `?error=OAuthAccountNotLinked`. Səbəb: qeydiyyatda email təsdiqlənmir.
-- `jwt` callback `token.userId`, `session` callback `session.user.id` yazır.
+- `jwt` callback `token.userId`, `session` callback `session.user.id` yazır. Tipləri: `types/next-auth.d.ts`.
 - Qeydiyyat: `POST /api/users/register`, şifrə `bcrypt` ilə (10). Email təkrarlanırsa 409.
 
 `User.password` `select: false`-dir və `toJSON` onu silir. Lazım olanda `.select("+password")`.
@@ -29,7 +29,7 @@ Layihədə **iki ayrı sistem** var. Admin bazada saxlanmır və heç bir istifa
 | `pages/api/` | `requireUser(req, res)` → id və ya 401 | `requireAdmin(req)` → 401 |
 | `app/` server səhifəsi | `await getCurrentUserId()` → id və ya `null` | `isAdminRequest()` |
 
-`util/authServer.js` `next/headers` işlədir, ona görə yalnız `app/`-da işləyir. `util/auth.js` `pages/api` üçündür. İkisini birləşdirmə.
+`util/authServer.ts` `next/headers` işlədir, ona görə yalnız `app/`-da işləyir. `util/auth.ts` `pages/api` üçündür. İkisini birləşdirmə.
 
 Admin cookie-si `safeEqual` ilə müqayisə olunur: sabit vaxtlı müqayisə, boş sirr heç vaxt uyğun gəlmir.
 

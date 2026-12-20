@@ -4,7 +4,7 @@ import { authOptions } from "@/pages/api/auth/[...nextauth]";
 import { safeEqual } from "@/util/auth";
 
 // Server helpers for app/ pages. They read the request through next/headers,
-// which works only in app/, so they stay out of util/auth.js (used by pages/api).
+// which works only in app/, so they stay out of util/auth.ts (used by pages/api).
 
 // Id of the signed-in user, or null.
 export const getCurrentUserId = async () => {
