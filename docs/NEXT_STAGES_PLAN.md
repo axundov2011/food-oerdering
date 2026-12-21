@@ -50,7 +50,7 @@ Bu fayl Claude Code üçündür. `APP_ROUTER_PLAN.md`-in davamıdır (mərhələ
 **B hissəsi: Responsiv dizayn (branch `responsive-ui`)**
 - [x] 19. Ortaq əsas: rənglər, boşluqlar, `container`
 - [x] 20. Header və footer
-- [ ] 21. Ana səhifə, menyu və axtarış
+- [x] 21. Ana səhifə, menyu və axtarış
 - [ ] 22. Məhsul səhifəsi
 - [ ] 23. Səbət və sifariş
 - [ ] 24. Formalar və profil

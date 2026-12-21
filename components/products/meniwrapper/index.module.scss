@@ -16,43 +16,21 @@
         text-align: center;
     }
 
-    .menu-buttons {
-        margin-top: 40px;
-        display: flex;
-        gap: 10px;
-
-        button {
-            padding: 10px 24px; // Tailwind: px-6 py-2
-            border-radius: 24px; // Tailwind: rounded-3xl
-            font-size: 16px;
-            border: none;
-            cursor: pointer;
-            transition: background 0.3s ease-in-out;
-
-            &:first-child {
-                background: $secondary;
-                color: $white;
-            }
-
-            &:hover {
-                background: lighten($secondary, 10%);
-            }
-        }
-    }
-
+    // Cards: 1 column on phones, 2 from 640px, 3 from 1024px.
+    // Grid rows stretch, so cards in one row are the same height.
     .menu-grid {
         width: 100%;
         margin-top: 32px; // Tailwind: mt-8
         display: grid;
         gap: 16px; // Tailwind: gap-4
-        grid-template-columns: 1fr; // Default olaraq 1 sütun
+        grid-template-columns: 1fr;
 
-        @media (min-width: 640px) { // Tailwind: sm:grid-cols-2
-            grid-template-columns: repeat(2, 1fr);
+        @media (min-width: 640px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        @media (min-width: 768px) { // Tailwind: md:grid-cols-3
-            grid-template-columns: repeat(3, 1fr);
+        @media (min-width: 1024px) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
         }
     }
 }

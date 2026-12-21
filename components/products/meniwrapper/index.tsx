@@ -25,7 +25,7 @@ const MenuWrappers = ({ categoryList = [], productList = [] }: Props) => {
       <div className="flex flex-wrap justify-center">
         {[ALL, ...categoryList.map((category) => category.title)].map((title, index) => (
           <button
-            className={`px-6 py-2 rounded-3xl ${
+            className={`px-6 py-2 min-h-11 rounded-3xl ${
               title === activeCategory ? "bg-secondary text-white" : ""
             }`}
             key={index}

@@ -1,9 +1,15 @@
 @use "@/styles/variables" as *;
 
+// The card is a column: picture, then text. The text part takes the
+// remaining height, and margin-top: auto pushes price and button to the
+// bottom, so they line up even when one description is longer.
 .menu-item {
     background-color: $secondary;
     border-radius: 24px;
-    
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
     .image-container {
         width: 100%;
         height: 210px;
@@ -27,23 +33,34 @@
     }
 
     .content {
-        padding: 25px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
         color: $white;
+
+        @media (min-width: 640px) {
+            padding: 25px;
+        }
 
         h4 {
             font-size: 1.25rem; // Tailwind: text-xl
             font-weight: 600;
+            overflow-wrap: anywhere;
         }
 
         p {
             font-size: 15px;
+            overflow-wrap: anywhere;
         }
 
         .bottom-section {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 16px;
+            gap: 12px;
+            margin-top: auto;
+            padding-top: 16px;
 
             .price {
                 font-size: 16px;
@@ -51,8 +68,9 @@
             }
 
             .cart-button {
-                width: 40px;
-                height: 40px;
+                flex-shrink: 0;
+                width: 44px;
+                height: 44px;
                 border-radius: 50%;
                 background: $primary;
                 display: grid;

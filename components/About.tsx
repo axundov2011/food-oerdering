@@ -2,24 +2,24 @@ import Image from "next/image";
 import React from "react";
 import Title from "./ui/Title";
 
+// Phone: text first, picture under it. From 1024px: picture left, text right.
 const About = () => {
   return (
     <div className="bg-secondary py-14">
-    <div className="container mx-auto flex items-center text-white gap-20 justify-center flex-wrap-reverse">
-      <div className="flex justify-center">
-        <div className="relative sm:w-[445px] sm:h-[600px]  flex justify-center w-[300px] h-[450px]">
-          <Image
-            src="/images/about-img.png"
-            alt=""
-            fill
-            sizes="(min-width: 640px) 445px, 300px"
-            style={{ objectFit: "cover" }}
-          />
-        </div>
+    <div className="container mx-auto flex flex-col-reverse lg:flex-row items-center text-white gap-10 lg:gap-20 justify-center">
+      {/* The picture is never wider than the screen; aspect-ratio keeps its shape (593x810) */}
+      <div className="relative w-full max-w-[445px] aspect-[593/810] shrink-0">
+        <Image
+          src="/images/about-img.png"
+          alt=""
+          fill
+          sizes="(min-width: 480px) 445px, 100vw"
+          style={{ objectFit: "cover" }}
+        />
       </div>
-      <div className="md:w-1/2 ">
+      <div className="lg:w-1/2">
         <Title className="text-[40px]">We Are Feane</Title>
-        <p className="my-5 flex flex-col items-center">
+        <p className="my-5">
           There are many variations of passages of Lorem Ipsum available, but
           the majority have suffered alteration in some form, by injected
           humour, or randomised words which don`t look even slightly
