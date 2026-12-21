@@ -1,8 +1,4 @@
-$secondary-color: #1f2937; // Tailwind bg-secondary
-$text-white: #ffffff; // Tailwind text-white
-$text-secondary: #6c757d; // Tailwind text-secondary
-$white-color: #ffffff; // Sosial ikon fon rəngi
-$primary-color: #ffa500; // Hover rəngi
+@use "@/styles/variables" as *;
 
 .header {
     height: 5.5rem;
@@ -16,17 +12,18 @@ $primary-color: #ffa500; // Hover rəngi
     }
 
     &.secondary {
-        background: $secondary-color;
+        background: $secondary;
     }
 
     .container {
         max-width: 1200px;
         margin: 0 auto;
+        padding: 0 $container-padding;
         display: flex;
         justify-content: space-between;
         align-items: center;
         height: 100%;
-        color: $white-color;
+        color: $white;
 
         nav {
             @media (max-width: 640px) {
@@ -35,8 +32,8 @@ $primary-color: #ffa500; // Hover rəngi
                 left: 0;
                 width: 100%;
                 height: 100vh;
-                background: $white-color;
-                color: $secondary-color;
+                background: $white;
+                color: $secondary;
                 display: none;
 
                 &.active {
@@ -61,7 +58,7 @@ $primary-color: #ffa500; // Hover rəngi
                     transition: color 0.3s ease-in-out;
 
                     &:hover {
-                        color: $primary-color;
+                        color: $primary;
                     }
                 }
             }
@@ -90,7 +87,7 @@ $primary-color: #ffa500; // Hover rəngi
                 transition: color 0.3s ease-in-out;
         
                 &:hover {
-                    color: $primary-color;
+                    color: $primary;
                 }
             }
         
@@ -107,8 +104,8 @@ $primary-color: #ffa500; // Hover rəngi
                     display: grid;
                     place-content: center;
                     border-radius: 50%;
-                    background: $primary-color;
-                    color: $secondary-color;
+                    background: $primary;
+                    color: $secondary;
                     font-weight: 500;
                     font-size: 8px;
                     position: absolute;

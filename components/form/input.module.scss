@@ -1,8 +1,5 @@
-// Rəng dəyişənləri
-$primary-color: #007bff; // Sizin `border-primary` rəngi
-$red-color: #ff0000; // Sizin `border-red-500` rəngi
-$danger-color: #ff4d4f; // Sizin `text-danger` rəngi
-$yellow-color: #ffa500;
+@use "@/styles/variables" as *;
+
 .input-wrapper {
   width: 100%;
   position: relative;
@@ -16,22 +13,22 @@ $yellow-color: #ffa500;
     .input {
       height: 3.5rem;
       width: 100%;
-      border: 1px solid $yellow-color;
+      border: 1px solid $primary;
       outline: none;
       padding: 1.5rem 1rem 0.5rem; 
       font-size: 16px;
       transition: border-color 0.3s;
 
       &:focus {
-        border-color: darken($yellow-color, 10%);
+        border-color: $primary-dark;
       }
 
       &.error {
-        border-color: $red-color;
+        border-color: $danger;
       }
 
       &.valid {
-        border-color: $yellow-color;
+        border-color: $primary;
       }
     }
 
@@ -58,7 +55,7 @@ $yellow-color: #ffa500;
 
   .error-message {
     font-size: 0.75rem;
-    color: $danger-color;
+    color: $danger;
     margin-top: 4px;
   }
 }

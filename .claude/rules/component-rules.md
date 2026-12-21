@@ -29,7 +29,7 @@ paths:
 
 ## Görünüş
 - Mövcud üslub: Tailwind sinifləri və komponentin yanındakı `*.module.scss`. Yeni UI kitabxanası əlavə etmə.
-- Rənglər: `tailwind.config.js`-dəki `primary`, `secondary`, `danger`, `success`.
+- Rənglər: `tailwind.config.js`-dəki `primary`, `secondary`, `danger`, `success`. SCSS-də eyni rənglər `styles/_variables.scss`-dən gəlir.
 - Düymə və ikonlara `aria-label`, şəkillərə `alt` ver.
 
 ## TypeScript

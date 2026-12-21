@@ -194,7 +194,7 @@ const AddProduct = ({ setAddPorductModal, onCreated }: Props) => {
                     type="button"
                     key={index}
                     title="Remove"
-                    className="border border-orange-500 text-orange-500 p-1 rounded-xl text-xs"
+                    className="border border-primary text-secondary p-1 rounded-xl text-xs"
                     onClick={() => removeExtra(index)}
                   >
                     {item.text} (${item.price}) ×

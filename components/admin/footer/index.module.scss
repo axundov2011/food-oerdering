@@ -1,10 +1,4 @@
-$secondary-color: #1f2937; // Tailwind bg-secondary
-$primary-color: #ffa500; // Tailwind hover:bg-primary
-$text-gray-500: #6b7280; // Tailwind text-gray-500
-$text-gray-400: #9ca3af; // Tailwind text-gray-400
-$bg-gray-700: #374151; // Tailwind bg-gray-700
-$border-gray-700: #4b5563; // Tailwind border-gray-700
-$white-color: #ffffff; // Tailwind hover:text-white
+@use "@/styles/variables" as *;
 
 .footerSectionWrapper {
     
@@ -53,7 +47,7 @@ $white-color: #ffffff; // Tailwind hover:text-white
                 align-items: center;
                 gap: 5px;
                 .delete {
-                    color: red;
+                    color: $danger;
                 }
             }
         }
@@ -72,7 +66,7 @@ $white-color: #ffffff; // Tailwind hover:text-white
     input {
         width: 100%;
         padding: 10px;
-        border: 1px solid $primary-color;
+        border: 1px solid $primary;
         border-radius: 5px;
         font-size: 16px;
         box-sizing: border-box; 

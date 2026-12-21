@@ -1,19 +1,15 @@
-// Rəng dəyişənləri
-$secondary-color: #1f2937; // Tailwind bg-secondary
-$text-white: #ffffff; // Tailwind text-white
-$text-secondary: #6c757d; // Tailwind text-secondary
-$bg-white: #ffffff; // Sosial ikon fon rəngi
-$primary-color: #ffa500; // Hover rəngi
+@use "@/styles/variables" as *;
 
 .footer {
-  background-color: $secondary-color;
-  color: $text-white;
+  background-color: $secondary;
+  color: $white;
   padding-top: 4rem; // pt-16
   padding-bottom: 1.5rem; // pb-6
 
   .container {
     margin: 0 auto;
     max-width: 1280px;
+    padding: 0 $container-padding;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -90,15 +86,15 @@ $primary-color: #ffa500; // Hover rəngi
           height: 2rem;
           display: grid; 
           place-content: center; 
-          background-color: $bg-white;
-          color: $text-secondary;
+          background-color: $white;
+          color: $muted;
           border-radius: 50%;
           text-decoration: none;
           transition: background-color 0.3s, color 0.3s;
 
           &:hover {
-            background-color: $primary-color;
-            color: $text-white;
+            background-color: $primary;
+            color: $white;
           }
         }
       }

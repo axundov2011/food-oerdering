@@ -12,6 +12,7 @@
 | `types/` | yalnız kod yazanda | Brauzerə çatan məlumatın tipləri (`Product`, `Order`...). Forma tipləri `schema/`-dadır |
 | `redux/` | brauzer | Səbət (`cartSlice`) və `localStorage` sinxronu (`persistCart`), tipli hook-lar (`hooks`) |
 | `util/` | çoxu server | Aşağıdakı cədvələ bax |
+| `styles/` | | `globals.css` (Tailwind) və `_variables.scss` (SCSS modulları üçün ortaq rənglər) |
 | `layout/Layout.tsx` | | Header + səhifə + Footer |
 | `scripts/seed.ts` | Node | Nümunə məhsullar |
 

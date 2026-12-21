@@ -1,10 +1,4 @@
-$secondary-color: #1f2937; // Tailwind bg-secondary
-$primary-color: #ffa500; // Tailwind hover:bg-primary
-$text-gray-500: #6b7280; // Tailwind text-gray-500
-$text-gray-400: #9ca3af; // Tailwind text-gray-400
-$bg-gray-700: #374151; // Tailwind bg-gray-700
-$border-gray-700: #4b5563; // Tailwind border-gray-700
-$white-color: #ffffff; // Tailwind hover:text-white
+@use "@/styles/variables" as *;
 
 .cartTable {
     min-height: calc(100vh - 433px); // md:min-h-[calc(100vh_-_433px)]
@@ -17,14 +11,14 @@ $white-color: #ffffff; // Tailwind hover:text-white
       width: 100%;
       text-align: center;
       font-size: 0.875rem; // text-sm
-      color: $text-gray-500; // text-gray-500
+      color: $gray-500; // text-gray-500
       min-width: 1000px; // min-w-[1000px]
 
       thead {
         font-size: 0.75rem; // text-xs
-        color: $text-gray-400; // text-gray-400
+        color: $gray-400; // text-gray-400
         text-transform: uppercase;
-        background-color: $bg-gray-700; // bg-gray-700
+        background-color: $gray-700; // bg-gray-700
 
         th {
           padding: 0.75rem 1.5rem; // py-3 px-6
@@ -34,11 +28,11 @@ $white-color: #ffffff; // Tailwind hover:text-white
       tbody {
         tr {
           transition: all 0.3s;
-          background-color: $secondary-color; // bg-secondary
-          border-bottom: 1px solid $border-gray-700; // border-gray-700
+          background-color: $secondary; // bg-secondary
+          border-bottom: 1px solid $gray-600; // border-gray-700
 
           &:hover {
-            background-color: $primary-color; // hover:bg-primary
+            background-color: $primary; // hover:bg-primary
           }
 
           td {
@@ -48,7 +42,7 @@ $white-color: #ffffff; // Tailwind hover:text-white
             color: inherit;
 
             &:hover {
-              color: $white-color; // hover:text-white
+              color: $white; // hover:text-white
             }
 
             &.flexCenter {

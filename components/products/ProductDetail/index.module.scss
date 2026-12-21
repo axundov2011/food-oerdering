@@ -1,10 +1,4 @@
-$secondary-color: #1f2937; 
-$primary-color: #ffa500; 
-$text-gray-500: #6b7280; 
-$text-gray-400: #9ca3af; 
-$bg-gray-700: #374151; 
-$border-gray-700: #4b5563; 
-$white-color: #ffffff; 
+@use "@/styles/variables" as *;
 
 .product-container {
     display: flex;
@@ -42,7 +36,7 @@ $white-color: #ffffff;
             text-underline-offset: 4px;
             margin: 16px 0;
             display: inline-block;
-            color: $primary-color;
+            color: $primary;
         }
 
         p {
@@ -81,7 +75,7 @@ $white-color: #ffffff;
                     top: 0;
                     right: -24px;
                     font-size: 12px;
-                    background: $primary-color;
+                    background: $primary;
                     border-radius: 50px;
                     padding: 5px;
                     font-weight: 500;
@@ -110,12 +104,12 @@ $white-color: #ffffff;
             input {
                 width: 20px;
                 height: 20px;
-                accent-color: $primary-color;
+                accent-color: $primary;
             }
         }
 
         .cart-button {
-            background: $primary-color;
+            background: $primary;
             color: white;
             padding: 12px 24px;
             font-size: 16px;
@@ -125,7 +119,7 @@ $white-color: #ffffff;
             transition: background 0.3s ease-in-out;
 
             &:hover {
-                background: darken($primary-color, 10%);
+                background: $primary-dark;
             }
         }
     }

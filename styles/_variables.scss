@@ -1,0 +1,26 @@
+// Shared values for every *.module.scss file:
+//   @use "@/styles/variables" as *;
+// The first four colors and the padding must stay equal to tailwind.config.js.
+@use "sass:color";
+
+$primary: #ffbe33;
+$secondary: #222831;
+$danger: #ff0000;
+$container-padding: 1rem;
+
+// Darker version for :hover
+$primary-dark: color.adjust($primary, $lightness: -10%);
+
+$white: #ffffff;
+$text: #333333;
+$border: #e5e7eb;
+
+// Quiet text and secondary buttons
+$muted: #6c757d;
+$muted-dark: color.adjust($muted, $lightness: -10%);
+
+// Tables, same values as the Tailwind grays
+$gray-400: #9ca3af;
+$gray-500: #6b7280;
+$gray-600: #4b5563;
+$gray-700: #374151;

@@ -1,13 +1,7 @@
-$secondary-color: #1f2937; 
-$primary-color: #ffa500; 
-$text-gray-500: #6b7280; 
-$text-gray-400: #9ca3af; 
-$bg-gray-700: #374151; 
-$border-gray-700: #4b5563; 
-$white-color: #ffffff; 
+@use "@/styles/variables" as *;
 
 .menu-item {
-    background-color: $secondary-color;
+    background-color: $secondary;
     border-radius: 24px;
     
     .image-container {
@@ -34,7 +28,7 @@ $white-color: #ffffff;
 
     .content {
         padding: 25px;
-        color: $white-color;
+        color: $white;
 
         h4 {
             font-size: 1.25rem; // Tailwind: text-xl
@@ -60,7 +54,7 @@ $white-color: #ffffff;
                 width: 40px;
                 height: 40px;
                 border-radius: 50%;
-                background: $primary-color;
+                background: $primary;
                 display: grid;
                 place-content: center;
                 padding: 0;
@@ -69,7 +63,7 @@ $white-color: #ffffff;
                 transition: background 0.3s ease-in-out;
 
                 &:hover {
-                    background: darken($primary-color, 10%);
+                    background: $primary-dark;
                 }
             }
         }

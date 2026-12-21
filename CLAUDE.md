@@ -36,4 +36,4 @@ Bu faylları hər sorğuda oxuma. Yalnız tapşırığa uyğun olanı aç.
 | Giriş, qeydiyyat, admin girişi, icazələr | `.claude/docs/auth.md` |
 | Admin panel: məhsul, kateqoriya, footer, rezervasiya | `.claude/docs/admin.md` |
 
-`.claude/rules/` içindəki qaydalar uyğun fayla toxunanda avtomatik yüklənir: `api-rules.md` (`pages/api/`), `component-rules.md` (`app/`, `components/`).
+`.claude/rules/` içindəki qaydalar uyğun fayla toxunanda avtomatik yüklənir: `api-rules.md` (`pages/api/`), `component-rules.md` (`app/`, `components/`), `style-rules.md` (`*.scss`).

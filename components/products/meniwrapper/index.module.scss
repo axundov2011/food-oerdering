@@ -1,16 +1,11 @@
-$secondary-color: #1f2937; 
-$primary-color: #ffa500; 
-$text-gray-500: #6b7280; 
-$text-gray-400: #9ca3af; 
-$bg-gray-700: #374151; 
-$border-gray-700: #4b5563; 
-$white-color: #ffffff; 
+@use "@/styles/variables" as *;
 
 .menu-wrapper {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
     margin-bottom: 64px; // Tailwind: mb-16
+    padding: 0 $container-padding;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -35,12 +30,12 @@ $white-color: #ffffff;
             transition: background 0.3s ease-in-out;
 
             &:first-child {
-                background: $secondary-color;
-                color: $white-color;
+                background: $secondary;
+                color: $white;
             }
 
             &:hover {
-                background: lighten($secondary-color, 10%);
+                background: lighten($secondary, 10%);
             }
         }
     }

@@ -1,4 +1,5 @@
 /** @type {import('tailwindcss').Config} */
+// Colors and container padding are repeated in styles/_variables.scss: change both.
 module.exports = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
@@ -11,6 +12,8 @@ module.exports = {
   theme: {
     extend: {
       container:{
+        center: true,
+        padding: "1rem",
         screens: {
           xs: "375px",
           sm: "640px",
