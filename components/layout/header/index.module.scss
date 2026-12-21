@@ -1,5 +1,9 @@
 @use "@/styles/variables" as *;
 
+// Mobile-first: the rules without @media are for phones.
+// From 640px the menu is a row in the header and the menu button is hidden.
+// The same 640px is in index.tsx (WIDE_SCREEN): change both together.
+
 .header {
     height: 5.5rem;
     z-index: 50;
@@ -22,43 +26,63 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 8px;
         height: 100%;
         color: $white;
 
+        // Phone: a full screen layer, shown only while it is open.
+        // fixed, so that it covers the screen even when the page is scrolled.
         nav {
-            @media (max-width: 640px) {
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100vh;
-                background: $white;
-                color: $secondary;
-                display: none;
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: $white;
+            color: $secondary;
 
+            &.active {
+                display: grid;
+                place-content: center;
+            }
+
+            @media (min-width: 640px) {
+                display: block;
+                position: static;
+                background: none;
+                color: inherit;
+
+                // Even if it was left open on a phone, it is a row here
                 &.active {
-                    display: grid;
-                    place-content: center;
+                    display: block;
                 }
             }
 
             ul {
                 display: flex;
+                flex-direction: column;
+                align-items: center;
                 gap: 10px;
 
-                @media (max-width: 640px) {
-                    flex-direction: column;
-                    align-items: center;
+                @media (min-width: 640px) {
+                    flex-direction: row;
                 }
 
                 li {
-                    padding: 10px 5px;
                     text-transform: uppercase;
-                    cursor: pointer;
                     transition: color 0.3s ease-in-out;
 
                     &:hover {
                         color: $primary;
+                    }
+
+                    // The whole row is clickable, at least 44px high on a phone
+                    a {
+                        display: block;
+                        padding: 12px 16px;
+
+                        @media (min-width: 640px) {
+                            padding: 10px 5px;
+                        }
                     }
                 }
             }
@@ -67,70 +91,90 @@
                 position: absolute;
                 top: 16px;
                 right: 16px;
-                z-index: 50;
+                width: 44px;
+                height: 44px;
+                display: grid;
+                place-content: center;
                 cursor: pointer;
                 transition: transform 0.3s ease-in-out;
 
                 &:hover {
                     transform: rotate(90deg);
                 }
+
+                @media (min-width: 640px) {
+                    display: none;
+                }
             }
         }
 
         .icons {
             display: flex;
-            gap: 16px;
+            gap: 4px;
             align-items: center;
+
+            @media (min-width: 768px) {
+                gap: 16px;
+            }
+
             a,
             button {
                 cursor: pointer;
                 transition: color 0.3s ease-in-out;
-        
+
                 &:hover {
                     color: $primary;
                 }
             }
-        
+
+            // Icon buttons: a 44x44 area for the finger, the icon in the middle
+            > a:not(.order-button),
+            > button {
+                min-width: 44px;
+                min-height: 44px;
+                display: grid;
+                place-content: center;
+            }
+
             .cart-icon {
                 position: relative;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 font-size: 18px;
+
+                // Grows to the right, so that 12 or 150 stay readable
                 .cart-badge {
-                    width: 15px;
-                    height: 15px;
-                    font-size: 12px;
+                    min-width: 18px;
+                    height: 18px;
+                    padding: 0 4px;
                     display: grid;
                     place-content: center;
-                    border-radius: 50%;
+                    border-radius: 9px;
                     background: $primary;
                     color: $secondary;
-                    font-weight: 500;
-                    font-size: 8px;
+                    font-size: 11px;
+                    font-weight: 600;
+                    line-height: 1;
                     position: absolute;
-                    top: -8px;
-                    right: -12px;
+                    top: -9px;
+                    left: 10px;
                 }
             }
-        
+
             .order-button {
                 display: none;
-        
+
                 @media (min-width: 768px) { // Tailwind: md:inline-block
                     display: inline-block;
                 }
             }
-        
+
             .menu-button {
-                display: block;
-        
                 @media (min-width: 640px) { // Tailwind: sm:hidden
                     display: none;
                 }
             }
         }
-        
-        
     }
 }

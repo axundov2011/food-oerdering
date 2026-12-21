@@ -10,33 +10,31 @@
     margin: 0 auto;
     max-width: 1280px;
     padding: 0 $container-padding;
+    // Phone: the three sections one under another
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: stretch;
     text-align: center;
-    flex-wrap: wrap;
-    gap: 1.5rem; // Mobil üçün boşluq
+    gap: 2.5rem;
 
     @media (min-width: 768px) {
+      flex-direction: row;
       justify-content: space-between;
       align-items: center;
-      text-align: center;
-      gap: 0;
+      gap: 1.5rem;
     }
   }
 
   .section {
-    flex: 1;
+    // min-width: 0 lets a section get narrower than its longest word
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    margin-bottom: 1.5rem;
 
     @media (min-width: 768px) {
-      align-items: center; 
-      text-align: center;
-      margin-bottom: 0;
+      flex: 1;
     }
 
     .title {
@@ -50,17 +48,23 @@
       flex-direction: column;
       gap: 0.5rem;
       margin-top: 0.75rem;
+      max-width: 100%;
 
       div {
         display: flex;
         align-items: center;
 
         i {
-          margin-right: 0.5rem; 
+          margin-right: 0.5rem;
+          flex-shrink: 0;
         }
 
+        // A long email or address breaks onto the next line
         span {
           display: inline-block;
+          min-width: 0;
+          overflow-wrap: anywhere;
+          text-align: left;
         }
       }
     }
@@ -77,13 +81,18 @@
         margin-top: 1.25rem; 
         gap: 0.5rem;
 
-        @media (min-width: 768px) {
-          justify-content: center;
-        }
+        flex-wrap: wrap;
 
+        // 44px on a phone, the old 32px from 768px
         a {
-          width: 2rem;
-          height: 2rem;
+          width: 2.75rem;
+          height: 2.75rem;
+
+          @media (min-width: 768px) {
+            width: 2rem;
+            height: 2rem;
+          }
+
           display: grid; 
           place-content: center; 
           background-color: $white;
@@ -102,10 +111,13 @@
 
     .text {
       margin-top: 0.75rem;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
   }
 
   .copyright {
+    padding: 0 $container-padding;
     text-align: center;
     margin-top: 2.5rem; 
     font-size: 0.875rem; 
