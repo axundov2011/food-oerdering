@@ -41,7 +41,7 @@ const ProductDetail = ({ product }: { product: Product }) => {
       </div>
 
       <div className={styles["content"]}>
-        <Title className="text-6xl">{title}</Title>
+        <Title className={styles.title}>{title}</Title>
         <span className={styles["price"]}>{formatPrice(price)}</span>
         <p>{desc}</p>
 
