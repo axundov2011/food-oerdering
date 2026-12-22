@@ -34,7 +34,7 @@ export default async function OrderPage({ params }: { params: { id: string } }) 
   return (
     <div className={styles.container}>
       {/* Sifariş Cədvəli */}
-      <div className={`${styles.cartTable} overflow-x-auto`}>
+      <div className={styles.cartTable}>
         <table>
           <thead>
             <tr>
@@ -47,18 +47,21 @@ export default async function OrderPage({ params }: { params: { id: string } }) 
           </thead>
           <tbody>
             <tr>
-              <td>{order._id.slice(-8)}</td>
-              <td>
-                {order.items.map((item) => (
-                  <div key={item._id}>
-                    {item.quantity} x {item.title} ({item.size})
-                    {item.extras.length > 0 && ` + ${item.extras.join(", ")}`}
-                  </div>
-                ))}
+              {/* data-label: the column name shown on phones */}
+              <td data-label="ORDER ID" className="whitespace-nowrap">{order._id.slice(-8)}</td>
+              <td data-label="PRODUCTS">
+                <div>
+                  {order.items.map((item) => (
+                    <div key={item._id}>
+                      {item.quantity} x {item.title} ({item.size})
+                      {item.extras.length > 0 && ` + ${item.extras.join(", ")}`}
+                    </div>
+                  ))}
+                </div>
               </td>
-              <td>{order.customer}</td>
-              <td>{order.address}</td>
-              <td>{formatPrice(order.total)}</td>
+              <td data-label="CUSTOMER">{order.customer}</td>
+              <td data-label="ADDRESS">{order.address}</td>
+              <td data-label="TOTAL" className="whitespace-nowrap">{formatPrice(order.total)}</td>
             </tr>
           </tbody>
         </table>

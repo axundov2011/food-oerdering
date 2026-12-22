@@ -1,96 +1,152 @@
 @use "@/styles/variables" as *;
 
+// Mobile-first: below 768px the order is a list "name - value",
+// from 768px the same <table> is a normal table.
 .container {
+  max-width: 1200px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 2rem; // Bölmələr arasında boşluq
-  padding: 2.5rem; // p-10
+  padding: 1.5rem $container-padding;
+
+  @media (min-width: 768px) {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
 
   .cartTable {
     width: 100%;
-    text-align: center;
+
+    table,
+    tbody,
+    tr {
+      display: block;
+      width: 100%;
+    }
 
     table {
-      width: 100%;
-      text-align: center;
       font-size: 0.875rem; // text-sm
-      color: $gray-500; // text-gray-500
+      color: $white;
       border-collapse: collapse;
 
-      thead {
-        font-size: 0.75rem; // text-xs
-        color: $gray-400; // text-gray-400
-        text-transform: uppercase;
-        background-color: $gray-700; // bg-gray-700
+      @media (min-width: 768px) {
+        display: table;
+        text-align: center;
+        color: $gray-500; // text-gray-500
+      }
+    }
 
-        th {
-          padding: 0.75rem 1.5rem; // py-3 px-6
+    // On a phone the column names come from data-label instead
+    thead {
+      display: none;
+      font-size: 0.75rem; // text-xs
+      color: $gray-400; // text-gray-400
+      text-transform: uppercase;
+      background-color: $gray-700; // bg-gray-700
+
+      @media (min-width: 768px) {
+        display: table-header-group;
+      }
+
+      tr {
+        @media (min-width: 768px) {
+          display: table-row;
         }
       }
 
-      tbody {
-        tr {
-          transition: all 0.3s;
-          background-color: $secondary; // bg-secondary
-          border-bottom: 1px solid $gray-600; // border-gray-700
+      th {
+        padding: 0.75rem;
+        white-space: nowrap;
+      }
+    }
 
+    tbody {
+      @media (min-width: 768px) {
+        display: table-row-group;
+      }
+
+      tr {
+        padding: 0.5rem 1rem;
+        border-radius: 0.375rem;
+        transition: all 0.3s;
+        background-color: $secondary; // bg-secondary
+
+        @media (min-width: 768px) {
+          display: table-row;
+        }
+
+        // Only with a mouse: on a touch screen the color would stay after a tap
+        @media (hover: hover) {
           &:hover {
             background-color: $primary; // hover:bg-primary
           }
+        }
+      }
 
-          td {
-            padding: 1rem 1.5rem; // py-4 px-6
-            font-weight: 500; // font-medium
-            white-space: nowrap; // whitespace-nowrap
-            color: inherit;
+      td {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.625rem 0;
+        font-weight: 500; // font-medium
+        text-align: end;
+        overflow-wrap: anywhere;
 
-            &:hover {
-              color: $white; // hover:text-white
-            }
+        // Phone: "TOTAL        $25.00"
+        &::before {
+          content: attr(data-label);
+          flex-shrink: 0;
+          font-size: 0.75rem;
+          line-height: 1.25rem;
+          color: $gray-400;
+        }
 
-            &.flexCenter {
-              display: flex;
-              align-items: center; // Şəkil və mətnin hizalanması
-              gap: 1rem; // Şəkil ilə mətn arasında məsafə
-              justify-content: center;
-              vertical-align: middle;
-            }
+        @media (min-width: 768px) {
+          display: table-cell;
+          padding: 1rem 0.75rem;
+          text-align: center;
 
-            img {
-              width: 50px;
-              height: 50px;
-              border-radius: 0.375rem; // rounded-md
-            }
+          &::before {
+            content: none;
+          }
+        }
+
+        @media (hover: hover) {
+          &:hover {
+            color: $white; // hover:text-white
           }
         }
       }
     }
   }
 
+  // Four equal columns, so all the steps fit even on a 360px screen
   .statusContainer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.25rem;
     width: 100%;
-    padding: 2.5rem; // p-10
+    padding: 1.5rem 0.5rem;
     background-color: $primary; // bg-primary
-    margin-top: 1.5rem; // mt-6
+
+    @media (min-width: 768px) {
+      padding: 2.5rem;
+    }
 
     .statusStep {
-      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center; // Elementləri mərkəzləşdirir
-
-      img {
-        width: 40px;
-        height: 40px;
-        object-fit: contain; // Tailwind objectFit="contain"
-      }
+      text-align: center;
 
       span {
-        margin-top: 0.5rem; // Tailwind default boşluq
-        font-size: 0.875rem; // text-sm
+        margin-top: 0.5rem;
+        font-size: 0.75rem; // text-xs
+
+        @media (min-width: 768px) {
+          font-size: 0.875rem; // text-sm
+        }
       }
 
       &.animate {

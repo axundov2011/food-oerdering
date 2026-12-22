@@ -1,118 +1,211 @@
 @use "@/styles/variables" as *;
 
+// Mobile-first. One and the same <table> is shown in two ways:
+// below 768px every row is a card, from 768px it is a normal table.
+// From 1024px the total moves from under the table to its right side.
 .container {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
   flex-direction: column;
 
-  @media (min-width: 768px) {
+  @media (min-width: 1024px) {
     flex-direction: row;
+    align-items: center;
   }
 
   .cartTable {
-    min-height: calc(100vh - 433px); // md:min-h-[calc(100vh_-_433px)]
-    display: flex;
-    align-items: center;
-    flex: 1;
-    padding: 2.5rem; // p-10
-    overflow-x: auto;
     width: 100%;
+    min-width: 0;
+    padding: 1.5rem $container-padding;
+
+    @media (min-width: 1024px) {
+      flex: 1;
+      min-height: calc(100vh - 433px);
+      display: flex;
+      align-items: center;
+      padding: 2.5rem $container-padding;
+    }
+
+    table,
+    tbody {
+      display: block;
+      width: 100%;
+    }
 
     table {
-      width: 100%;
-      text-align: center;
       font-size: 0.875rem; // text-sm
-      color: $gray-500; // text-gray-500
-      min-width: 1000px; // min-w-[1000px]
+      color: $white;
 
-      thead {
-        font-size: 0.75rem; // text-xs
-        color: $gray-400; // text-gray-400
-        text-transform: uppercase;
-        background-color: $gray-700; // bg-gray-700
+      @media (min-width: 768px) {
+        display: table;
+        text-align: center;
+        color: $gray-500; // text-gray-500
+      }
+    }
 
-        th {
-          padding: 0.75rem 1.5rem; // py-3 px-6
-        }
+    // On a phone the column names come from data-label instead
+    thead {
+      display: none;
+      font-size: 0.75rem; // text-xs
+      color: $gray-400; // text-gray-400
+      text-transform: uppercase;
+      background-color: $gray-700; // bg-gray-700
+
+      @media (min-width: 768px) {
+        display: table-header-group;
       }
 
-      tbody {
-        tr {
-          transition: all 0.3s;
-          background-color: $secondary; // bg-secondary
-          border-bottom: 1px solid $gray-600; // border-gray-700
+      th {
+        padding: 0.75rem;
+      }
+    }
 
+    tbody {
+      @media (min-width: 768px) {
+        display: table-row-group;
+      }
+
+      tr {
+        display: block;
+        padding: 0.75rem 1rem;
+        margin-bottom: 1rem;
+        border-radius: 0.375rem;
+        transition: all 0.3s;
+        background-color: $secondary; // bg-secondary
+
+        @media (min-width: 768px) {
+          display: table-row;
+          border-bottom: 1px solid $gray-600;
+        }
+
+        // Only with a mouse: on a touch screen the color would stay after a tap
+        @media (hover: hover) {
           &:hover {
             background-color: $primary; // hover:bg-primary
           }
+        }
+      }
 
-          td {
-            padding: 1rem 1.5rem; // py-4 px-6
-            font-weight: 500; // font-medium
-            white-space: nowrap; // whitespace-nowrap
-            color: inherit;
+      td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.375rem 0;
+        font-weight: 500; // font-medium
+        overflow-wrap: anywhere;
 
-            &:hover {
-              color: $white; // hover:text-white
-            }
+        // Phone: "SIZE        Small"
+        &[data-label]::before {
+          content: attr(data-label);
+          flex-shrink: 0;
+          font-size: 0.75rem;
+          color: $gray-400;
+        }
 
-            &.flexCenter {
-              display: flex;
-              align-items: center; // Şəkil və mətni Product başlığı ilə hizalamaq
-              gap: 1rem; // Şəkil ilə mətn arasında məsafə
-              justify-content: center;
-              vertical-align: middle;
-            }
+        @media (min-width: 768px) {
+          display: table-cell;
+          padding: 1rem 0.75rem;
 
-            img {
-              width: 50px;
-              height: 50px;
-              border-radius: 0.375rem; 
-
-            }
+          &[data-label]::before {
+            content: none;
           }
+        }
+
+        @media (hover: hover) {
+          &:hover {
+            color: $white; // hover:text-white
+          }
+        }
+      }
+
+      .product {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: 1rem;
+
+        @media (min-width: 768px) {
+          font-size: inherit;
+          text-align: start;
+        }
+
+        img {
+          flex-shrink: 0;
+          width: 50px;
+          height: 50px;
+          border-radius: 0.375rem;
+        }
+      }
+
+      .extras {
+        text-align: end;
+
+        @media (min-width: 768px) {
+          text-align: center;
+        }
+      }
+
+      .quantity {
+        display: inline-flex;
+        align-items: center;
+
+        button {
+          width: 44px;
+          height: 44px;
+          font-size: 1.125rem; // text-lg
+        }
+
+        span {
+          min-width: 1.5rem;
+          text-align: center;
         }
       }
     }
   }
 
   .cartTotal {
+    width: 100%;
     background-color: $secondary;
-    min-height: calc(100vh - 533px);
     display: flex;
     flex-direction: column;
     justify-content: center;
     color: $white;
-    padding: 4rem;
-  
-    .title {
-      font-size: 40px;
+    padding: 2rem $container-padding;
+
+    @media (min-width: 1024px) {
+      width: 24rem;
+      flex-shrink: 0;
+      min-height: calc(100vh - 533px);
+      padding: 4rem 2.5rem;
     }
-  
+
+    .title {
+      font-size: 1.875rem; // text-3xl
+
+      @media (min-width: 1024px) {
+        font-size: 40px;
+      }
+    }
+
     .summary {
-      margin-top: 1.5rem;
-  
       b {
         display: inline-block;
         margin-bottom: 0.5rem;
-  
-        &.inline {
-          margin: 0.5rem 0;
-        }
       }
     }
-  
+
     .btnPrimary {
       margin-top: 1rem;
       background-color: $primary;
       color: $white;
       border: none;
+      min-height: 44px;
       padding: 10px 20px;
+      text-align: center;
       cursor: pointer;
       border-radius: 5px;
       text-transform: uppercase;
-  
+
       &:hover {
         background-color: $primary-dark;
       }

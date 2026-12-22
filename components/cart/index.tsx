@@ -78,29 +78,33 @@ const Cart = ({ isLoggedIn, phoneNumber, address }: Props) => {
             <tbody>
               {products.map((item) => (
                 <tr key={item.key}>
-                  <td className={styles.flexCenter}>
-                    <ProductImage product={item} alt="" width={50} height={50} />
-                    <span>{item.title}</span>
-                  </td>
-                  <td>{SIZES[item.size]}</td>
-                  <td>{item.extras.map((extra) => extra.text).join(", ") || "-"}</td>
-                  <td>{formatPrice(item.price)}</td>
+                  {/* data-label: the column name shown on phones, where the row is a card */}
                   <td>
-                    <button
-                      className="px-3 text-lg"
-                      onClick={() => changeQuantity(item, -1)}
-                      aria-label={item.quantity === 1 ? "Remove" : "Decrease"}
-                    >
-                      −
-                    </button>
-                    {item.quantity}
-                    <button
-                      className="px-3 text-lg"
-                      onClick={() => changeQuantity(item, 1)}
-                      aria-label="Increase"
-                    >
-                      +
-                    </button>
+                    <div className={styles.product}>
+                      <ProductImage product={item} alt="" width={50} height={50} />
+                      <span>{item.title}</span>
+                    </div>
+                  </td>
+                  <td data-label="SIZE" className="whitespace-nowrap">{SIZES[item.size]}</td>
+                  <td data-label="EXTRAS">
+                    <span className={styles.extras}>
+                      {item.extras.map((extra) => extra.text).join(", ") || "-"}
+                    </span>
+                  </td>
+                  <td data-label="PRICE" className="whitespace-nowrap">{formatPrice(item.price)}</td>
+                  <td data-label="QUANTITY">
+                    <div className={styles.quantity}>
+                      <button
+                        onClick={() => changeQuantity(item, -1)}
+                        aria-label={item.quantity === 1 ? "Remove" : "Decrease"}
+                      >
+                        −
+                      </button>
+                      <span>{item.quantity}</span>
+                      <button onClick={() => changeQuantity(item, 1)} aria-label="Increase">
+                        +
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
