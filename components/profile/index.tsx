@@ -1,7 +1,7 @@
 "use client";
 
 import { FaUserCircle } from "react-icons/fa";
-import styles from "./index.module.scss";
+import styles from "@/components/ui/panel.module.scss";
 
 import { useState } from "react";
 import Account from "@/components/profile/account";

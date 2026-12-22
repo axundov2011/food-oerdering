@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import axios from 'axios'
-import styles from './index.module.scss'
+import styles from '@/components/ui/table.module.scss'
 import Title from '@/components/ui/Title'
 import { ORDER_STATUSES, formatPrice } from '@/util/constants'
 import { getErrorMessage } from '@/util/getErrorMessage'
@@ -46,7 +46,7 @@ const Order = () => {
                     {order._id.slice(-8)}
                   </Link>
                 </td>
-                <td data-label="ADDRESS">{order.address}</td>
+                <td data-label="ADDRESS" className={styles.breakable}>{order.address}</td>
                 <td data-label="DATE">{new Date(order.createdAt).toLocaleString()}</td>
                 <td data-label="TOTAL" className="whitespace-nowrap">{formatPrice(order.total)}</td>
                 <td data-label="STATUS">{ORDER_STATUSES[order.status]}</td>

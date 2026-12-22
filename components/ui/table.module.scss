@@ -1,9 +1,12 @@
 @use "@/styles/variables" as *;
 
-// Below 1024px every order is a card, because the side panel leaves
+// Shared by the profile orders and the admin products, orders and reservations.
+// Below 1024px every row is a card, because the side panel leaves
 // little room for a table. From 1024px it is a normal table.
+// overflow-x: a table with many columns scrolls inside this box, not the page
 .cartTable {
   width: 100%;
+  overflow-x: auto;
 
   table,
   tbody {
@@ -75,9 +78,29 @@
       font-weight: 500; // font-medium
       text-align: end;
 
-      // Only the address may break inside a word: dates and statuses stay whole
-      &[data-label="ADDRESS"] {
+      // Long texts may break inside a word; dates, prices and statuses stay whole
+      &.breakable {
         overflow-wrap: anywhere;
+
+        @media (min-width: 1024px) {
+          min-width: 8rem;
+        }
+      }
+
+      img {
+        width: 50px;
+        height: 50px;
+        border-radius: 0.375rem;
+
+        @media (min-width: 1024px) {
+          max-width: none;
+          margin: 0 auto;
+        }
+      }
+
+      button {
+        min-height: 44px;
+        white-space: nowrap;
       }
 
       &::before {

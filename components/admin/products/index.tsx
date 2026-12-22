@@ -5,7 +5,7 @@ import ProductImage from '@/components/products/ProductImage'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 import Title from '@/components/ui/Title'
-import styles from './index.module.scss'
+import styles from '@/components/ui/table.module.scss'
 import { formatPrice } from '@/util/constants'
 import { getErrorMessage } from '@/util/getErrorMessage'
 import type { Product } from '@/types'
@@ -47,13 +47,14 @@ const Poruducts = () => {
         <tbody>
           {products.map((product) => (
             <tr key={product._id}>
-              <td>
+              {/* data-label: the column name shown where the row is a card */}
+              <td data-label="IMAGE">
                 <ProductImage product={product} alt="" width={50} height={50} />
               </td>
-              <td>{product._id.slice(-8)}</td>
-              <td>{product.title}</td>
-              <td>{product.category}</td>
-              <td>{product.prices.map(formatPrice).join(" / ")}</td>
+              <td data-label="ID">{product._id.slice(-8)}</td>
+              <td data-label="TITLE" className={styles.breakable}>{product.title}</td>
+              <td data-label="CATEGORY">{product.category}</td>
+              <td data-label="PRICES">{product.prices.map(formatPrice).join(" / ")}</td>
               <td>
                 <button
                   className="btn-primary !bg-danger"

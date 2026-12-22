@@ -1,5 +1,6 @@
 @use "@/styles/variables" as *;
 
+// Shared by the profile (components/profile) and the admin panel (components/admin/panel).
 // Mobile-first: the panel is on top and the tabs are in a row.
 // From 768px the panel is on the left and the tabs are under each other.
 .container {
@@ -72,6 +73,15 @@
 
       @media (min-width: 768px) {
         grid-template-columns: 1fr;
+      }
+
+      // The admin panel has 6 tabs: two rows of three on a phone
+      &.threeInRow {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        @media (min-width: 768px) {
+          grid-template-columns: 1fr;
+        }
       }
 
       .menuItem {

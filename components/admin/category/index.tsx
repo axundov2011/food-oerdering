@@ -52,21 +52,19 @@ const Category = () => {
         <button className="btn-primary" onClick={createCategory}>Add</button>
       </section>
       <div className={styles.categoryList}>
-        <div className={styles.categoryLeft}>
-          <ul>
-            {categories.map((category) => (
-              <li key={category._id} className={styles.categoryItem}>
-                <span>{category.title}</span>
-                <button
-                  className="btn-primary !bg-danger"
-                  onClick={() => handleDelete(category._id)}
-                >
-                  Delete
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul>
+          {categories.map((category) => (
+            <li key={category._id} className={styles.categoryItem}>
+              <span>{category.title}</span>
+              <button
+                className="btn-primary !bg-danger"
+                onClick={() => handleDelete(category._id)}
+              >
+                Delete
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 import Title from "@/components/ui/Title";
-import styles from "@/components/profile/order/index.module.scss";
+import styles from "@/components/ui/table.module.scss";
 import { ORDER_STATUSES, formatPrice } from "@/util/constants";
 import { getErrorMessage } from "@/util/getErrorMessage";
 import type { Order } from "@/types";
@@ -46,25 +46,30 @@ const Orders = () => {
         <tbody>
           {orders.map((order) => (
             <tr key={order._id}>
-              <td>{order._id.slice(-8)}</td>
-              <td>
-                {order.items.map((item) => (
-                  <div key={item._id}>
-                    {item.quantity} x {item.title} ({item.size})
-                    {item.extras.length > 0 && ` + ${item.extras.join(", ")}`}
-                  </div>
-                ))}
+              {/* data-label: the column name shown where the row is a card */}
+              <td data-label="ORDER ID">{order._id.slice(-8)}</td>
+              <td data-label="PRODUCTS" className={styles.breakable}>
+                <div>
+                  {order.items.map((item) => (
+                    <div key={item._id}>
+                      {item.quantity} x {item.title} ({item.size})
+                      {item.extras.length > 0 && ` + ${item.extras.join(", ")}`}
+                    </div>
+                  ))}
+                </div>
               </td>
-              <td>
-                {order.customer}
-                <br />
-                {order.phoneNumber}
-                <br />
-                {order.address}
+              <td data-label="CUSTOMER" className={styles.breakable}>
+                <div>
+                  {order.customer}
+                  <br />
+                  <span className="whitespace-nowrap">{order.phoneNumber}</span>
+                  <br />
+                  {order.address}
+                </div>
               </td>
-              <td>{formatPrice(order.total)}</td>
-              <td>{order.method}</td>
-              <td>{ORDER_STATUSES[order.status]}</td>
+              <td data-label="TOTAL">{formatPrice(order.total)}</td>
+              <td data-label="PAYMENT">{order.method}</td>
+              <td data-label="STATUS">{ORDER_STATUSES[order.status]}</td>
               <td>
                 {order.status < ORDER_STATUSES.length - 1 && (
                   <button className="btn-primary !bg-success" onClick={() => nextStage(order)}>

@@ -1,6 +1,7 @@
 "use client";
 
-import styles from "./index.module.scss";
+import styles from "@/components/ui/panel.module.scss";
+import panelStyles from "./index.module.scss";
 
 import { useState } from "react";
 import Orders from "@/components/admin/orders";
@@ -20,6 +21,14 @@ import { useRouter } from "next/navigation";
 import AddProduct from "@/components/admin/addProduct";
 import { getErrorMessage } from "@/util/getErrorMessage";
 
+
+const TABS = [
+  { text: "Products", icon: <GiForkKnifeSpoon /> },
+  { text: "Orders", icon: <i className="fa fa-motorcycle" aria-hidden="true"></i> },
+  { text: "Category", icon: <BiCategory /> },
+  { text: "Reservations", icon: <MdTableRestaurant /> },
+  { text: "Footer", icon: <RiContactsBook2Line /> },
+];
 
 const Profile = () => {
     const [tabs, setTabs] = useState(0)
@@ -46,36 +55,29 @@ const Profile = () => {
     <div className={styles.container}>
       <div className={styles.sidebar}>
         <div className={styles.profileHeader}>
-          <RiAdminFill
-            className={styles["admin-icon"]}
-          />
+          <RiAdminFill />
           <b>Admin</b>
         </div>
-        <ul className={styles.menu}>
-          <li className={styles.menuItem} onClick={() => setTabs(0)}>
-            <GiForkKnifeSpoon className="fa fa-home" />
-            <button>Products</button>
-          </li>
-          <li className={styles.menuItem} onClick={() => setTabs(1)}>
-            <i className="fa fa-motorcycle"></i>
-            <button>Orders</button>
-          </li>
-          <li className={styles.menuItem} onClick={() => setTabs(2)}>
-            <BiCategory className="fa fa-key" />
-            <button>Category</button>
-          </li>
-          <li className={styles.menuItem} onClick={() => setTabs(3)}>
-            <MdTableRestaurant className="fa fa-key" />
-            <button>Reservations</button>
-          </li>
-          <li className={styles.menuItem} onClick={() => setTabs(4)}>
-            <RiContactsBook2Line className="fa fa-key" />
-            <button>Footer</button>
-          </li>
-          
-          <li className={styles.menuItem} onClick={closeAdminAccount}>
-            <i className="fa fa-sign-out"></i>
-            <button>Exit</button>
+        <ul className={`${styles.menu} ${styles.threeInRow}`}>
+          {/* The click is on the button, so Tab, Enter and Space work too */}
+          {TABS.map(({ text, icon }, index) => (
+            <li key={text}>
+              <button
+                type="button"
+                className={`${styles.menuItem} ${index === tabs ? styles.active : ""}`}
+                aria-current={index === tabs}
+                onClick={() => setTabs(index)}
+              >
+                {icon}
+                {text}
+              </button>
+            </li>
+          ))}
+          <li>
+            <button type="button" className={styles.menuItem} onClick={closeAdminAccount}>
+              <i className="fa fa-sign-out" aria-hidden="true"></i>
+              Exit
+            </button>
           </li>
         </ul>
       </div>
@@ -95,7 +97,7 @@ const Profile = () => {
       )}
       {tabs === 0 && (
         <button
-          className={styles.button}
+          className={panelStyles.addButton}
           onClick={() => setAddPorductModal(true)}
           aria-label="Add a new product"
         >

@@ -87,18 +87,15 @@ const AddProduct = ({ setAddPorductModal, onCreated }: Props) => {
 
   return (
     <div className={styles.productModal}>
-      <OutsideClickHandler onOutsideClick={close}>
-        <div className={styles.outsideClickHandler}>
-          <form
-            className={`${styles.modalContent} max-h-screen overflow-y-auto`}
-            onSubmit={formik.handleSubmit}
-            noValidate
-          >
+      {/* display="contents": the wrapper adds no box, so a click on the dark layer is "outside" */}
+      <OutsideClickHandler onOutsideClick={close} display="contents">
+        <div className={styles.modalContent}>
+          <form className={styles.form} onSubmit={formik.handleSubmit} noValidate>
             <Title className={styles.modalTitle}>Add a New Product</Title>
             <div>
               <label className="font-semibold">
                 Choose an image{" "}
-                <input type="file" accept="image/*" onChange={handleImage} />
+                <input type="file" className={styles.fileInput} accept="image/*" onChange={handleImage} />
               </label>
               {values.img && (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -165,10 +162,10 @@ const AddProduct = ({ setAddPorductModal, onCreated }: Props) => {
             </div>
             <div className="flex flex-col text-sm mt-4 w-full">
               <span>Extras</span>
-              <div className="flex gap-6 w-full md:flex-nowrap flex-wrap">
+              <div className="flex gap-3 sm:gap-6 w-full">
                 <input
                   type="text"
-                  className="border-b-2 p-1 pl-0"
+                  className="border-b-2 p-1 pl-0 w-full"
                   placeholder="item"
                   aria-label="Extra name"
                   value={extra.text}
@@ -178,13 +175,13 @@ const AddProduct = ({ setAddPorductModal, onCreated }: Props) => {
                   type="number"
                   min="0"
                   step="0.01"
-                  className="border-b-2 p-1 pl-0"
+                  className="border-b-2 p-1 pl-0 w-full"
                   placeholder="price"
                   aria-label="Extra price"
                   value={extra.price}
                   onChange={(e) => setExtra({ ...extra, price: e.target.value })}
                 />
-                <button type="button" className="btn-primary ml-auto" onClick={addExtra}>
+                <button type="button" className="btn-primary min-h-11" onClick={addExtra}>
                   Add
                 </button>
               </div>
@@ -194,32 +191,32 @@ const AddProduct = ({ setAddPorductModal, onCreated }: Props) => {
                     type="button"
                     key={index}
                     title="Remove"
-                    className="border border-primary text-secondary p-1 rounded-xl text-xs"
+                    className="border border-primary text-secondary px-3 min-h-11 rounded-xl text-xs break-all"
                     onClick={() => removeExtra(index)}
                   >
                     {item.text} (${item.price}) ×
                   </button>
                 ))}
               </div>
-              <div className="flex justify-end">
+              <div className="flex justify-end mt-4">
                 <button
                   type="submit"
-                  className="btn-primary !bg-success"
+                  className="btn-primary min-h-11 !bg-success"
                   disabled={formik.isSubmitting}
                 >
                   Create
                 </button>
               </div>
             </div>
-            <button
-              type="button"
-              className={styles.cancelButton}
-              onClick={close}
-              aria-label="Close"
-            >
-              <GiCancel size={30} className="transition-all" />
-            </button>
           </form>
+          <button
+            type="button"
+            className={styles.cancelButton}
+            onClick={close}
+            aria-label="Close"
+          >
+            <GiCancel size={30} className="transition-all" />
+          </button>
         </div>
       </OutsideClickHandler>
     </div>

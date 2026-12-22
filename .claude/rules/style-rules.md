@@ -13,4 +13,7 @@ paths:
 - Tam enli bölmənin daxili `.container`-i `padding: 0 $container-padding` alır, məzmun ekranın kənarına yapışmamalıdır.
 - Telefonda basılan düymələr ən azı 44x44 px.
 - Heç bir səhifə yana sürüşməməlidir. Enlər: 360, 390, 640, 768, 1024, 1440.
+- Ortaq stillər: `components/ui/panel.module.scss` (yan panel və tab-lar: profil, admin) və `components/ui/table.module.scss` (cədvəl, dar ekranda kart). Birini dəyişəndə hər iki yeri yoxla.
+- Kartda sütun adı `<td data-label="...">`-dən gəlir, onu unutma.
+- `:hover` rəngi telefonda qalmasın deyə `@media (hover: hover)` içində yaz.
 - Şriftlər `app/layout.tsx`-də yüklənir, SCSS-də `@import url(...)` yazma.

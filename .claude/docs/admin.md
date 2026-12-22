@@ -12,6 +12,8 @@
 | Footer | `admin/footer` | `GET`/`PUT /api/footer` |
 | Exit | `panel` | `PUT /api/admin` |
 
+Yan panelin və cədvəllərin stili profil ilə ortaqdır: `components/ui/panel.module.scss`, `components/ui/table.module.scss`. 1024 px-dən aşağı hər sətir kartdır.
+
 Yazan və silən bütün API-lər `requireAdmin` ilə başlayır.
 
 ## Məhsul
