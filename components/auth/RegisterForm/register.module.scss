@@ -5,14 +5,17 @@
   max-width: 100%;
 }
 
+// Same in login, register and admin login: centered, at most 480px wide
 .form {
   display: flex; /* Unutmayın ki, flex-direction tək başına işləməyəcək */
   flex-direction: column;
-  margin: 5rem auto;
   width: 100%;
+  max-width: 480px;
+  margin: 3rem auto;
+  padding: 0 $container-padding;
 
   @media (min-width: 768px) {
-    width: 50%;
+    margin: 5rem auto;
   }
 }
 
@@ -40,6 +43,7 @@
     background-color: $primary;
     color: $white;
     border: none;
+    min-height: 44px;
     padding: 0.5rem 1rem;
     border-radius: 20px;
     cursor: pointer;
@@ -59,6 +63,9 @@
 }
 
 .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.875rem;
   text-decoration: underline;
   cursor: pointer;

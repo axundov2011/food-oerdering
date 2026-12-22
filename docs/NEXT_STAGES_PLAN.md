@@ -53,7 +53,7 @@ Bu fayl Claude Code üçündür. `APP_ROUTER_PLAN.md`-in davamıdır (mərhələ
 - [x] 21. Ana səhifə, menyu və axtarış
 - [x] 22. Məhsul səhifəsi
 - [x] 23. Səbət və sifariş
-- [ ] 24. Formalar və profil
+- [x] 24. Formalar və profil
 - [ ] 25. Admin panel
 - [ ] 26. Yekun yoxlama və README
 

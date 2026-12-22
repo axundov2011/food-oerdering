@@ -1,66 +1,114 @@
 @use "@/styles/variables" as *;
 
+// Below 1024px every order is a card, because the side panel leaves
+// little room for a table. From 1024px it is a normal table.
 .cartTable {
-    min-height: calc(100vh - 433px); // md:min-h-[calc(100vh_-_433px)]
-    align-items: center;
-    flex: 1;
-    overflow-x: auto;
+  width: 100%;
+
+  table,
+  tbody {
+    display: block;
     width: 100%;
+  }
 
-    table {
-      width: 100%;
+  table {
+    font-size: 0.875rem; // text-sm
+    color: $white;
+
+    @media (min-width: 1024px) {
+      display: table;
       text-align: center;
-      font-size: 0.875rem; // text-sm
       color: $gray-500; // text-gray-500
-      min-width: 1000px; // min-w-[1000px]
+    }
+  }
 
-      thead {
-        font-size: 0.75rem; // text-xs
-        color: $gray-400; // text-gray-400
-        text-transform: uppercase;
-        background-color: $gray-700; // bg-gray-700
+  // In the cards the column names come from data-label instead
+  thead {
+    display: none;
+    font-size: 0.75rem; // text-xs
+    color: $gray-400; // text-gray-400
+    text-transform: uppercase;
+    background-color: $gray-700; // bg-gray-700
 
-        th {
-          padding: 0.75rem 1.5rem; // py-3 px-6
+    @media (min-width: 1024px) {
+      display: table-header-group;
+    }
+
+    th {
+      padding: 0.75rem;
+      white-space: nowrap;
+    }
+  }
+
+  tbody {
+    @media (min-width: 1024px) {
+      display: table-row-group;
+    }
+
+    tr {
+      display: block;
+      padding: 0.5rem 1rem;
+      margin-bottom: 1rem;
+      border-radius: 0.375rem;
+      transition: all 0.3s;
+      background-color: $secondary; // bg-secondary
+
+      @media (min-width: 1024px) {
+        display: table-row;
+        border-bottom: 1px solid $gray-600;
+      }
+
+      // Only with a mouse: on a touch screen the color would stay after a tap
+      @media (hover: hover) {
+        &:hover {
+          background-color: $primary; // hover:bg-primary
+        }
+      }
+    }
+
+    td {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.375rem 0;
+      font-weight: 500; // font-medium
+      text-align: end;
+
+      // Only the address may break inside a word: dates and statuses stay whole
+      &[data-label="ADDRESS"] {
+        overflow-wrap: anywhere;
+      }
+
+      &::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        font-size: 0.75rem;
+        color: $gray-400;
+      }
+
+      @media (min-width: 1024px) {
+        display: table-cell;
+        padding: 1rem 0.75rem;
+        text-align: center;
+
+        &::before {
+          content: none;
         }
       }
 
-      tbody {
-        tr {
-          transition: all 0.3s;
-          background-color: $secondary; // bg-secondary
-          border-bottom: 1px solid $gray-600; // border-gray-700
-
-          &:hover {
-            background-color: $primary; // hover:bg-primary
-          }
-
-          td {
-            padding: 1rem 1.5rem; // py-4 px-6
-            font-weight: 500; // font-medium
-            white-space: nowrap; // whitespace-nowrap
-            color: inherit;
-
-            &:hover {
-              color: $white; // hover:text-white
-            }
-
-            &.flexCenter {
-              display: flex;
-              align-items: center; // Şəkil və mətni Product başlığı ilə hizalamaq
-              gap: 1rem; // Şəkil ilə mətn arasında məsafə
-              justify-content: center;
-              vertical-align: middle;
-            }
-
-            img {
-              width: 50px;
-              height: 50px;
-              border-radius: 0.375rem; 
-
-            }
-          }
+      @media (hover: hover) {
+        &:hover {
+          color: $white; // hover:text-white
         }
       }
     }
   }
+
+  .orderLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+  }
+}

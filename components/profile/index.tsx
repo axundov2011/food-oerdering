@@ -11,6 +11,12 @@ import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
 import type { User } from "@/types";
 
+const TABS = [
+  { text: "Account", icon: "fa fa-home" },
+  { text: "Password", icon: "fa fa-key" },
+  { text: "Orders", icon: "fa fa-motorcycle" },
+];
+
 const Profile = ({ user: initialUser }: { user: User }) => {
     const [user, setUser] = useState(initialUser);
     const [tabs, setTabs] = useState(0);
@@ -32,21 +38,25 @@ const Profile = ({ user: initialUser }: { user: User }) => {
           <b>{user.fullName}</b>
         </div>
         <ul className={styles.menu}>
-          <li className={styles.menuItem} onClick={() => setTabs(0)}>
-            <i className="fa fa-home"></i>
-            <button>Account</button>
-          </li>
-          <li className={styles.menuItem} onClick={() => setTabs(1)}>
-            <i className="fa fa-key"></i>
-            <button>Password</button>
-          </li>
-          <li className={styles.menuItem} onClick={() => setTabs(2)}>
-            <i className="fa fa-motorcycle"></i>
-            <button>Orders</button>
-          </li>
-          <li className={styles.menuItem} onClick={handleSignOut}>
-            <i className="fa fa-sign-out"></i>
-            <button>Exit</button>
+          {/* The click is on the button, so Tab, Enter and Space work too */}
+          {TABS.map(({ text, icon }, index) => (
+            <li key={text}>
+              <button
+                type="button"
+                className={`${styles.menuItem} ${index === tabs ? styles.active : ""}`}
+                aria-current={index === tabs}
+                onClick={() => setTabs(index)}
+              >
+                <i className={icon} aria-hidden="true"></i>
+                {text}
+              </button>
+            </li>
+          ))}
+          <li>
+            <button type="button" className={styles.menuItem} onClick={handleSignOut}>
+              <i className="fa fa-sign-out" aria-hidden="true"></i>
+              Exit
+            </button>
           </li>
         </ul>
       </div>

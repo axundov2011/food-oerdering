@@ -40,15 +40,16 @@ const Order = () => {
           <tbody>
             {orders.map((order) => (
               <tr key={order._id}>
-                <td>
-                  <Link href={`/order/${order._id}`} className="underline">
+                {/* data-label: the column name shown where the row is a card */}
+                <td data-label="ORDER ID" className="whitespace-nowrap">
+                  <Link href={`/order/${order._id}`} className={styles.orderLink}>
                     {order._id.slice(-8)}
                   </Link>
                 </td>
-                <td>{order.address}</td>
-                <td>{new Date(order.createdAt).toLocaleString()}</td>
-                <td>{formatPrice(order.total)}</td>
-                <td>{ORDER_STATUSES[order.status]}</td>
+                <td data-label="ADDRESS">{order.address}</td>
+                <td data-label="DATE">{new Date(order.createdAt).toLocaleString()}</td>
+                <td data-label="TOTAL" className="whitespace-nowrap">{formatPrice(order.total)}</td>
+                <td data-label="STATUS">{ORDER_STATUSES[order.status]}</td>
               </tr>
             ))}
           </tbody>
