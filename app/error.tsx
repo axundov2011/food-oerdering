@@ -24,7 +24,7 @@ export default function Error({ error, reset }: Props) {
       <div className="flex flex-wrap justify-center gap-4">
         {/* reset renders the page again without a full reload */}
         <button type="button" className="btn-primary" onClick={reset}>Try again</button>
-        <Link href="/" className="btn-primary !bg-secondary">Home Page</Link>
+        <Link href="/" className="btn-primary !bg-secondary text-white">Home Page</Link>
       </div>
     </div>
   );

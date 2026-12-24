@@ -57,7 +57,7 @@ const Category = () => {
             <li key={category._id} className={styles.categoryItem}>
               <span>{category.title}</span>
               <button
-                className="btn-primary !bg-danger"
+                className="btn-primary !bg-danger text-white"
                 onClick={() => handleDelete(category._id)}
               >
                 Delete

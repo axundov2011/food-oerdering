@@ -10,7 +10,23 @@ A restaurant website built with Next.js. Visitors browse the menu, add dishes to
 - **Table booking** form
 - **Accounts**: email and password, or GitHub (Google is optional)
 - **Profile**: account details, password change, order history
+- **Works on phones, tablets and computers**, from 360 px wide, and with the keyboard
 - **Admin panel** at `/admin`: products, categories, orders, reservations, footer
+
+## Screenshots
+
+<!--
+Put the pictures in docs/screenshots/ and move the table out of this comment.
+
+| Phone (360 px) | Computer (1440 px) |
+|---|---|
+| ![Home page on a phone](docs/screenshots/home-phone.png) | ![Home page](docs/screenshots/home-desktop.png) |
+| ![Menu on a phone](docs/screenshots/menu-phone.png) | ![Menu](docs/screenshots/menu-desktop.png) |
+| ![Cart on a phone](docs/screenshots/cart-phone.png) | ![Cart](docs/screenshots/cart-desktop.png) |
+| ![Admin panel on a phone](docs/screenshots/admin-phone.png) | ![Admin panel](docs/screenshots/admin-desktop.png) |
+-->
+
+_Coming soon._
 
 ## Technologies
 
@@ -38,6 +54,7 @@ app/                  Pages (App Router)
   not-found.tsx  error.tsx  */loading.tsx
 pages/api/            API routes (backend)
 components/           React components; interactive ones start with "use client"
+  ui/                 Shared parts, among them the panel and table styles
 layout/               Page frame: header, content, footer
 models/               Mongoose models
 schema/               Yup validation, shared by forms and API
@@ -45,10 +62,15 @@ types/                Types of the data the browser receives, NextAuth additions
 redux/                Cart slice, typed hooks and localStorage sync
 util/                 Database connection, auth helpers, constants
 scripts/seed.ts       Sample products
+styles/               Tailwind entry (globals.css) and shared Sass colors (_variables.scss)
 public/images/        Pictures
 ```
 
 Pages in `app/` are server components: they read the database directly. The interactive parts (forms, cart, tabs) are client components that receive the data as props.
+
+## Responsive design
+
+Styles are written mobile first: the base rules are for phones, larger screens are added with `min-width` at 640, 768, 1024 and 1280 px. On narrow screens tables turn into cards. The colors are in `tailwind.config.js` and, with the same values, in `styles/_variables.scss`.
 
 ## Setup
 

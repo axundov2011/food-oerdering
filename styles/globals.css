@@ -2,19 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Keyboard focus. Two rings: the dark one shows on white and yellow,
+   the yellow one shows on dark backgrounds. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid theme("colors.secondary");
+    box-shadow: 0 0 0 4px theme("colors.primary");
+  }
+}
+
 
 body{
   padding: 0;
   margin: 0;
   font-family: "Open Sans", sans-serif;
-  ;
 }
 *{
   box-sizing: border-box;
 }
 
-.btn-primary{
-  @apply text-white px-[30px] py-[8px] rounded-3xl bg-primary cursor-pointer hover:opacity-70 transition-all
+/* In a layer, so that classes on the button itself (text-white, px-5) win.
+   Dark text on yellow: white is too hard to read there (contrast 1.7 : 1) */
+@layer components {
+  .btn-primary {
+    @apply text-secondary px-[30px] py-[10px] rounded-3xl bg-primary cursor-pointer hover:opacity-70 transition-all
+  }
 }
 
 .slick-dots{

@@ -10,23 +10,47 @@
     flex-direction: column;
     min-width: 0;
 
+    // The photo sits in the top of the card. The link has the same rounded
+    // corners, and only the picture is cut, so the focus ring stays visible.
+    // The box is tall (4:5), like the menu photos. The height follows the width.
     .image-container {
-        width: 100%;
-        height: 210px;
-        background: #f1f2f3;
-        display: grid;
-        place-content: center;
-        border-bottom-left-radius: 46px;
-        border-top-left-radius: 16px;
-        border-top-right-radius: 16px;
+        aspect-ratio: 4 / 5;
+        background: $secondary;
+        border-radius: 24px 24px 0 46px;
+
+        a {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+        }
 
         .image-wrapper {
             position: relative;
-            width: 144px; // 36 * 4 (tailwind width-36)
-            height: 144px;
+            height: 100%;
+            border-radius: inherit;
+            overflow: hidden;
+        }
+
+        // cover: the photo fills the whole box, with no empty sides.
+        // The box is about the same shape as the photos, so only a thin
+        // strip at the top and bottom is cut.
+        .photo {
+            object-fit: cover;
             transition: transform 0.3s ease-in-out;
 
-            &:hover {
+            // The site's own drawings and cut-out pictures are shown whole,
+            // on a light background (on the picture itself) with some space
+            &[src$=".svg"],
+            &[src$=".png"] {
+                object-fit: contain;
+                background: $white;
+                padding: 24px;
+            }
+        }
+
+        // Zoom only with a mouse, so it does not stay on after a tap
+        @media (hover: hover) {
+            a:hover .photo {
                 transform: scale(1.1);
             }
         }
@@ -80,8 +104,10 @@
                 cursor: pointer;
                 transition: background 0.3s ease-in-out;
 
-                &:hover {
-                    background: $primary-dark;
+                @media (hover: hover) {
+                    &:hover {
+                        background: $primary-dark;
+                    }
                 }
             }
         }

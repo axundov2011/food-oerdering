@@ -16,21 +16,30 @@
         text-align: center;
     }
 
-    // Cards: 1 column on phones, 2 from 640px, 3 from 1024px.
+    // Cards: 1 column on phones, 2 from 640px, 3 from 1024px, 4 from 1280px.
     // Grid rows stretch, so cards in one row are the same height.
+    // In one column a card is at most 360px wide, so it does not grow too big.
     .menu-grid {
         width: 100%;
+        max-width: 360px;
         margin-top: 32px; // Tailwind: mt-8
         display: grid;
         gap: 16px; // Tailwind: gap-4
         grid-template-columns: 1fr;
 
         @media (min-width: 640px) {
+            max-width: none;
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         @media (min-width: 1024px) {
             grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        // The pictures are tall, so on big screens 4 narrower cards
+        // keep each card from getting too long
+        @media (min-width: 1280px) {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
         }
     }
 }

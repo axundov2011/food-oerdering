@@ -9,7 +9,7 @@ import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 // The arrows sit in the slider's bottom padding (pb-16 below),
 // under the cards, so they never cover the text.
 const ARROW =
-  "absolute bottom-0 bg-primary flex items-center justify-center w-11 h-11 rounded-full text-white";
+  "absolute bottom-0 bg-primary flex items-center justify-center w-11 h-11 rounded-full text-secondary";
 
 function NextBtn({ onClick }: CustomArrowProps) {
   return (

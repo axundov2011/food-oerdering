@@ -6,6 +6,8 @@ paths:
 
 - Rənglər və yan boşluq `styles/_variables.scss`-dədir. Hər `*.module.scss` faylının birinci sətri: `@use "@/styles/variables" as *;`.
 - Əsas rənglər: `$primary` (#ffbe33), `$secondary` (#222831), `$danger` (#ff0000). Hover üçün `$primary-dark`.
+- Sarı (`$primary`) fonda yazı `$secondary` olsun, ağ yox: ağ yazının kontrastı 1.7:1-dir. Tünd və qırmızı fonda ağ.
+- `outline: none` yazma: klaviatura fokusu `globals.css`-dəki `:focus-visible` ilə göstərilir.
 - Modul faylında rəng dəyişəni yaratma və rəng kodu yazma. Yeni rəng lazımdırsa, əvvəl soruş.
 - `$primary`, `$secondary`, `$danger` və `$container-padding` `tailwind.config.js` ilə eynidir: birini dəyişəndə o birini də dəyiş.
 - **Mobile-first:** əsas stil telefon üçündür, böyük ekran `@media (min-width: ...)` ilə əlavə olunur. `max-width` media sorğusu yazma.

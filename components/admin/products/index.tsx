@@ -57,7 +57,7 @@ const Poruducts = () => {
               <td data-label="PRICES">{product.prices.map(formatPrice).join(" / ")}</td>
               <td>
                 <button
-                  className="btn-primary !bg-danger"
+                  className="btn-primary !bg-danger text-white"
                   onClick={() => handleDelete(product._id)}
                 >
                   Delete

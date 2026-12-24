@@ -99,7 +99,7 @@ const Account = ({ user, onUpdate }: Props) => {
   return (
     <div>
          <form className={styles.formContainer} onSubmit={handleSubmit}>
-  <Title className={styles.title}>Account Settings</Title>
+  <Title>Account Settings</Title>
   <div className={styles.formGrid}>
     {inputs.map((input) => (
       <Input

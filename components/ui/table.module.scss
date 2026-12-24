@@ -21,7 +21,7 @@
     @media (min-width: 1024px) {
       display: table;
       text-align: center;
-      color: $gray-500; // text-gray-500
+      color: $gray-400;
     }
   }
 
@@ -29,7 +29,7 @@
   thead {
     display: none;
     font-size: 0.75rem; // text-xs
-    color: $gray-400; // text-gray-400
+    color: $white;
     text-transform: uppercase;
     background-color: $gray-700; // bg-gray-700
 
@@ -65,6 +65,7 @@
       @media (hover: hover) {
         &:hover {
           background-color: $primary; // hover:bg-primary
+          color: $secondary;
         }
       }
     }
@@ -107,7 +108,7 @@
         content: attr(data-label);
         flex-shrink: 0;
         font-size: 0.75rem;
-        color: $gray-400;
+        opacity: 0.7;
       }
 
       @media (min-width: 1024px) {
@@ -117,12 +118,6 @@
 
         &::before {
           content: none;
-        }
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          color: $white; // hover:text-white
         }
       }
     }

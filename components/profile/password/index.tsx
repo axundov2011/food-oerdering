@@ -63,7 +63,7 @@ const Password = () => {
   return (
     <div>
          <form className={styles.formContainer} onSubmit={handleSubmit}>
-  <Title className={styles.title}>Password</Title>
+  <Title>Password</Title>
   <div className={styles.formGrid}>
     {inputs.map((input) => (
       <Input

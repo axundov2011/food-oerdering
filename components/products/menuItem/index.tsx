@@ -36,7 +36,7 @@ const MenuItem = ({ product }: { product: Product }) => {
       <div className={styles["image-container"]}>
         <Link href={`/product/${_id}`}>
           <div className={styles["image-wrapper"]}>
-            <ProductImage product={product} fill style={{ objectFit: "contain" }} />
+            <ProductImage product={product} fill className={styles.photo} />
           </div>
         </Link>
       </div>

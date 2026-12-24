@@ -14,12 +14,13 @@
       height: 3.5rem;
       width: 100%;
       border: 1px solid $primary;
-      outline: none;
       padding: 1.5rem 1rem 0.5rem; 
       font-size: 16px;
       transition: border-color 0.3s;
 
-      &:focus {
+      // focus-within: also covers the calendar icon inside a date field
+      &:focus-within {
+        outline: 2px solid $secondary;
         border-color: $primary-dark;
       }
 
@@ -38,7 +39,7 @@
       left: 15px;
       transform: translateY(-50%);
       font-size: 16px;
-      color: gray;
+      color: $gray-500;
       transition: all 0.3s ease-in-out;
       pointer-events: none; // Placeholder mətni kliklənməsin
 

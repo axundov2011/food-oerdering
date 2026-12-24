@@ -40,22 +40,27 @@
 
   .btnPrimary {
     background-color: $primary;
-    color: $white;
+    color: $secondary;
     border: none;
     min-height: 44px;
     padding: 0.5rem 1rem;
     border-radius: 20px;
     cursor: pointer;
 
-    &:hover {
-      background-color: $primary-dark;
+    @media (hover: hover) {
+      &:hover {
+        background-color: $primary-dark;
+      }
     }
 
     &.btnSecondary {
       background-color: $muted;
+      color: $white;
 
-      &:hover {
-        background-color: $muted-dark;
+      @media (hover: hover) {
+        &:hover {
+          background-color: $muted-dark;
+        }
       }
     }
   }

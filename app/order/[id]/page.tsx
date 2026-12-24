@@ -73,7 +73,7 @@ export default async function OrderPage({ params }: { params: { id: string } }) 
           <div
             key={status}
             className={`${styles.statusStep} ${index === order.status ? styles.animate : ""} ${
-              index > order.status ? "opacity-40" : ""
+              index > order.status ? "opacity-60" : ""
             }`}
           >
             <Image

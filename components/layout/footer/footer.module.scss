@@ -101,9 +101,11 @@
           text-decoration: none;
           transition: background-color 0.3s, color 0.3s;
 
-          &:hover {
-            background-color: $primary;
-            color: $white;
+          @media (hover: hover) {
+            &:hover {
+              background-color: $primary;
+              color: $secondary;
+            }
           }
         }
       }

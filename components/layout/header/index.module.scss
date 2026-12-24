@@ -71,8 +71,10 @@
                     text-transform: uppercase;
                     transition: color 0.3s ease-in-out;
 
-                    &:hover {
-                        color: $primary;
+                    @media (hover: hover) {
+                        &:hover {
+                            color: $primary;
+                        }
                     }
 
                     // The whole row is clickable, at least 44px high on a phone
@@ -98,8 +100,10 @@
                 cursor: pointer;
                 transition: transform 0.3s ease-in-out;
 
-                &:hover {
-                    transform: rotate(90deg);
+                @media (hover: hover) {
+                    &:hover {
+                        transform: rotate(90deg);
+                    }
                 }
 
                 @media (min-width: 640px) {
@@ -122,8 +126,10 @@
                 cursor: pointer;
                 transition: color 0.3s ease-in-out;
 
-                &:hover {
-                    color: $primary;
+                @media (hover: hover) {
+                    &:hover {
+                        color: $primary;
+                    }
                 }
             }
 

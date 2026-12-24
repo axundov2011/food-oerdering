@@ -38,7 +38,7 @@
       @media (min-width: 768px) {
         display: table;
         text-align: center;
-        color: $gray-500; // text-gray-500
+        color: $gray-400;
       }
     }
 
@@ -46,7 +46,7 @@
     thead {
       display: none;
       font-size: 0.75rem; // text-xs
-      color: $gray-400; // text-gray-400
+      color: $white;
       text-transform: uppercase;
       background-color: $gray-700; // bg-gray-700
 
@@ -79,8 +79,11 @@
 
         // Only with a mouse: on a touch screen the color would stay after a tap
         @media (hover: hover) {
-          &:hover {
-            background-color: $primary; // hover:bg-primary
+          @media (hover: hover) {
+            &:hover {
+              background-color: $primary; // hover:bg-primary
+              color: $secondary;
+            }
           }
         }
       }
@@ -99,7 +102,7 @@
           content: attr(data-label);
           flex-shrink: 0;
           font-size: 0.75rem;
-          color: $gray-400;
+          opacity: 0.7;
         }
 
         @media (min-width: 768px) {
@@ -108,12 +111,6 @@
 
           &[data-label]::before {
             content: none;
-          }
-        }
-
-        @media (hover: hover) {
-          &:hover {
-            color: $white; // hover:text-white
           }
         }
       }
@@ -197,7 +194,7 @@
     .btnPrimary {
       margin-top: 1rem;
       background-color: $primary;
-      color: $white;
+      color: $secondary;
       border: none;
       min-height: 44px;
       padding: 10px 20px;
@@ -206,8 +203,10 @@
       border-radius: 5px;
       text-transform: uppercase;
 
-      &:hover {
-        background-color: $primary-dark;
+      @media (hover: hover) {
+        &:hover {
+          background-color: $primary-dark;
+        }
       }
     }
   }
