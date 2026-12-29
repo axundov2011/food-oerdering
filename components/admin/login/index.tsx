@@ -71,7 +71,6 @@ const Login = () => {
         <div className={styles.inputGroup}>
           {inputs.map((input) => (
             <Input
-              className={styles.input}
               key={input.id}
               {...input}
               onChange={handleChange}

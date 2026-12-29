@@ -42,15 +42,17 @@
       color: $gray-500;
       transition: all 0.3s ease-in-out;
       pointer-events: none; // Placeholder mətni kliklənməsin
+    }
 
-      &.active {
-        top: 5px;
-        left: 10px;
-        font-size: 12px;
-        background: white;
-        padding: 0 5px;
-        transform: translateY(0);
-      }
+    // Small label at the top: the field is focused, not empty or filled in by
+    // the browser. Date fields never show a placeholder, so they always match.
+    .input:is(:focus-within, :not(:placeholder-shown), :autofill) + .placeholder {
+      top: 5px;
+      left: 10px;
+      font-size: 12px;
+      background: $white;
+      padding: 0 5px;
+      transform: translateY(0);
     }
   }
 
